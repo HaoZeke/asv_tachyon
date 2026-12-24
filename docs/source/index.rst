@@ -1,80 +1,62 @@
+===========
 asv-tachyon
 ===========
 
-**Modern web UI for airspeed velocity results.**
 
-Drop-in shell over the same static tree ``asv publish`` already writes
-(``index.json``, ``graphs/**``, ``regressions.json``). No server-side app,
-no new result format.
+Open an Airspeed Velocity (ASV) benchmark site, compare two revisions and
+trace a change back to the environment that produced it. The viewer reads the
+``index.json``, ``graphs/`` and ``regressions.json`` files from
+``asv publish``.
 
-.. raw:: html
+Inspect a benchmark
+===================
 
-   <p>
-     <img class="hero-shot" src="_static/overview.jpg"
-          alt="asv-tachyon Overview — performance atlas with sparklines"
-          width="100%" />
-   </p>
-   <p style="text-align:center;opacity:0.75"><em>Overview — sparkline tiles over published ASV graphs</em></p>
+Install the viewer in your ASV environment and run these commands in the
+directory that contains your ASV configuration. Substitute the ``html_dir``
+from that configuration if it differs from ``.asv/html``.
 
-Install
--------
+.. code:: bash
 
-.. code-block:: bash
-
-   pip install asv-tachyon
+   python -m pip install asv-tachyon
    asv publish
    asv-tachyon serve .asv/html --open
 
-Or replace the legacy ``index.html`` in place:
+In Overview, select a benchmark with measurements at two or more revisions. In
+Explore, check the machine and parameter values. Compare two revisions with
+those settings fixed. In Inventory, check for changes to the installed
+packages before attributing a timing difference to the code.
 
-.. code-block:: bash
+.. image:: _static/overview.jpg
+   :class: hero-shot
+   :alt: Overview with one sparkline per benchmark
+   :width: 100%
 
-   asv-tachyon install .asv/html
-   asv-tachyon serve .asv/html
+From a source checkout, try the same steps with the sample results.
 
-Demo without a project:
-
-.. code-block:: bash
+.. code:: bash
 
    asv-tachyon serve fixtures/sample_site --open
 
-Views
------
+Publish a static copy
+=====================
 
-.. raw:: html
+Run ``asv-tachyon install .asv/html`` to replace the published viewer. The
+command replaces the assets directory. Keep a separate copy of any custom
+assets. See the usage guide for the backup rules.
 
-   <div class="gallery">
-     <figure>
-       <img src="_static/compare.jpg" alt="Compare view" />
-       <figcaption><strong>Compare</strong> — spyglass-style Before / After / Ratio</figcaption>
-     </figure>
-     <figure>
-       <img src="_static/inventory.jpg" alt="Inventory view" />
-       <figcaption><strong>Inventory</strong> — SBOM-style env lock diffs</figcaption>
-     </figure>
-   </div>
+Choose a tool
+=============
 
-* **Overview** — fluid sparkline atlas, search, light/dark themes
-* **Explore** — full uPlot series, recent points, source snippet
-* **Compare** — pairwise ratios with the same factor semantics as
-  ``asv compare`` / asv-spyglass (env or revision pairs)
-* **Regressions** — ``regressions.json`` table with interactive factor threshold
-* **Inventory** — added / removed / version-bumped over published params
-  or two dropped ASV result JSON files (same classify as
-  ``asv-spyglass env-diff``)
-
-Ecosystem
----------
-
-====================  =======================================================
-Tool                  Job
-====================  =======================================================
-**asv**               run benchmarks, write results, ``asv publish``
-**asv-tachyon**       modern UI over that published tree
-**asv-spyglass**      CLI compare + SBOM-style ``env-diff`` on result files
-**asv-perch**         PR comment tables (CI)
-**asv_bench_tachyon** ``sample_*`` metric plugin (separate package)
-====================  =======================================================
+===================== ====================================================
+Tool                  Purpose
+===================== ====================================================
+``asv``               Run benchmarks and publish the result tree.
+``asv-tachyon``       Explore the published results in a browser.
+``asv-spyglass``      Compare results and inspect environment differences.
+``asv-perch``         Post comparison tables on pull requests.
+``asv_bench_tachyon`` Collect sampling metrics and profiles.
+``asv_bench_memray``  Collect peak memory metrics and profiles.
+===================== ====================================================
 
 .. toctree::
    :maxdepth: 2
@@ -82,10 +64,11 @@ Tool                  Job
 
    usage
    views
+   howto/asv_plugin
+   explanation/sampling_vs_tracing
+   reference/cli
    data-contract
-
-Indices
--------
+   contributing/index
 
 * :ref:`genindex`
 * :ref:`search`

@@ -35,12 +35,16 @@ heatmap*/
 # Docs
 docs/build/
 # hand-authored Sphinx pages are tracked; org export used to dump into
-# docs/source/*.rst — ignore only the old diataxis dumps if re-exported
+# Only the registered Org chapters have checked-in exports below.
 docs/source/tutorials/
-docs/source/howto/
-docs/source/reference/
-docs/source/explanation/
-docs/source/contributing/
+docs/source/howto/*
+!docs/source/howto/*.rst
+docs/source/reference/*
+!docs/source/reference/*.rst
+docs/source/explanation/*
+!docs/source/explanation/*.rst
+docs/source/contributing/*
+!docs/source/contributing/*.rst
 
 # Editors / OS
 .idea/
@@ -66,4 +70,3 @@ web/node_modules/
 .venv-docs/
 
 .netlify/
-

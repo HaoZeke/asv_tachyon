@@ -32,7 +32,7 @@ def render(org: Path) -> str:
     output = subprocess.run(
         [
             pypandoc.get_pandoc_path(),
-            "--from=org",
+            "--from=org-smart",
             "--to=rst",
             "--standalone",
             "--wrap=auto",
