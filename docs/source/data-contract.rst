@@ -1,24 +1,27 @@
+=============
 Data contract
 =============
 
-asv-tachyon is a **static shell** over the tree ``asv publish`` already writes.
-Adapters (pytest-benchmark exporters, custom CI publishers, alternate runners)
-only need to emit the same shapes. No server-side API, no second result format.
+
+asv-tachyon is a **static shell** over the tree ``asv publish`` already
+writes. Adapters (pytest-benchmark exporters, custom CI publishers, alternate
+runners) only need to emit the same shapes. No server-side API, no second
+result format.
 
 Layout
-------
+======
 
 ::
 
    html_dir/
-     index.json          # required — project atlas
-     graphs/             # required — one JSON series per bench × env
+     index.json          # required - project atlas
+     graphs/             # required - one JSON series per bench x env
        <param-key>-<value>/.../<benchmark>.json
-     regressions.json    # optional — regression feed
-     regressions.xml     # optional — Atom feed (stock ASV; ignored by UI)
-     info.json           # optional — publish metadata
-     profiles.json       # optional — Explore "Open profile" links
-     profiles/           # optional — static HTML artifacts referenced above
+     regressions.json    # optional - regression feed
+     regressions.xml     # optional - Atom feed (stock ASV; ignored by UI)
+     info.json           # optional - publish metadata
+     profiles.json       # optional - Explore "Open profile" links
+     profiles/           # optional - static HTML artifacts referenced above
        tachyon/          # from asv_bench_tachyon
        memray/           # from asv_bench_memray
 
@@ -27,41 +30,43 @@ Layout
 ``html_dir``.
 
 ``index.json``
---------------
+==============
 
 Top-level keys the UI reads:
 
-======================  =========================================================
-Key                     Role
-======================  =========================================================
-``project``             Display name
-``project_url``         Optional project link
-``show_commit_url``     Optional commit URL prefix (hash is appended)
-``hash_length``         Short-hash width (default 8)
-``revision_to_hash``    Map ``"revision"`` → full commit hash
-``revision_to_date``    Map ``"revision"`` → epoch **milliseconds**
-``params``              Matrix axes: ``{ axis: [value, ...] }``
-``graph_param_list``    Concrete env states (cartesian subset actually published)
-``machines``            Machine facts keyed by machine name
-``tags``                Optional ``{ tag: revision }``
-``benchmarks``          Map of benchmark name → metadata (see below)
-======================  =========================================================
+==================== =========================================================
+Key                  Role
+==================== =========================================================
+``project``          Display name
+``project_url``      Optional project link
+``show_commit_url``  Optional commit URL prefix (hash is appended)
+``hash_length``      Short-hash width (default 8)
+``revision_to_hash`` Map ``"revision"`` -> full commit hash
+``revision_to_date`` Map ``"revision"`` -> epoch **milliseconds**
+``params``           Matrix axes: ``{ axis: [value, ...] }``
+``graph_param_list`` Concrete env states (cartesian subset actually published)
+``machines``         Machine facts keyed by machine name
+``tags``             Optional ``{ tag: revision }``
+``benchmarks``       Map of benchmark name -> metadata (see below)
+==================== =========================================================
 
 Benchmark metadata (``benchmarks[name]``):
 
-* ``name`` — full name (same as key)
-* ``type`` — ``time`` / ``memory`` / ``peakmemory`` / ``track`` / …
-* ``unit`` — ``seconds``, ``bytes``, or a free-form unit
-* ``params`` — list of parameter axes; each axis is a list of string values
-* ``param_names`` — parallel list of axis names
-* ``code`` — optional source snippet shown in Explore
+- ``name`` --- full name (same as key)
+- ``type`` --- ``time`` / ``memory`` / ``peakmemory`` / ``track`` / ...
+- ``unit`` --- ``seconds``, ``bytes``, or a free-form unit
+- ``params`` --- list of parameter axes; each axis is a list of string values
+- ``param_names`` --- parallel list of axis names
+- ``code`` --- optional source snippet shown in Explore
 
-Example (truncated)::
+Example (truncated):
+
+::
 
    {
      "project": "asv-demo",
      "hash_length": 8,
-     "revision_to_hash": { "1": "abc…", "2": "def…" },
+     "revision_to_hash": { "1": "abc...", "2": "def..." },
      "revision_to_date": { "1": 1700086400000, "2": 1700172800000 },
      "params": {
        "branch": ["main"],
@@ -83,7 +88,7 @@ Example (truncated)::
          "unit": "seconds",
          "params": [],
          "param_names": [],
-         "code": "def time_sort():\n    …\n"
+         "code": "def time_sort():\n    ...\n"
        },
        "time_keys": {
          "name": "time_keys",
@@ -96,46 +101,53 @@ Example (truncated)::
    }
 
 Graph path convention
----------------------
+=====================
 
-For each entry in ``graph_param_list`` and each benchmark name, publish::
+For each entry in ``graph_param_list`` and each benchmark name, publish:
 
-   graphs/<axis>-<value>/…/<benchmark>.json
+::
+
+   graphs/<axis>-<value>/.../<benchmark>.json
 
 Rules (mirrors stock ASV ``Graph.path``):
 
-1. One directory segment per ``(axis, value)`` pair: ``{axis}-{value}``.
-2. Segments are **sorted alphabetically** by the full segment string.
-3. Filename is the sanitized benchmark name + ``.json``.
-4. Characters ``<>:"/\|?*`` and control chars in names/values become ``_``.
+#. One directory segment per ``(axis, value)`` pair: ``{axis}-{value}``.
+#. Segments are **sorted alphabetically** by the full segment string.
+#. Filename is the sanitized benchmark name + ``.json``.
+#. Characters ``<>:"/\|?*`` and control chars in names/values become ``_``.
 
-Example for ``branch=main``, ``machine=cheetah``, ``python=3.12``,
-benchmark ``time_sort``::
+Example for ``branch=main``, ``machine=cheetah``, ``python=3.12``, benchmark
+``time_sort``:
+
+::
 
    graphs/branch-main/machine-cheetah/python-3.12/time_sort.json
 
 Graph JSON shape
-----------------
+================
 
 A graph file is a **JSON array** of ``[revision, value]`` points:
 
-* ``revision`` — integer key present in ``revision_to_hash``
-* ``value`` — one of:
+- ``revision`` --- integer key present in ``revision_to_hash``
+- ``value`` --- one of:
 
-  * ``null`` — missing / failed
-  * number — scalar result (no benchmark params, or a single series)
-  * array of numbers/null — one entry **per flat param combination**
+  - ``null`` --- missing / failed
+  - number --- scalar result (no benchmark params, or a single series)
+  - array of numbers/null --- one entry **per flat param combination**
 
-Parameter flattening matches ASV: for ``params = [["10","100","1000"]]``
-(one axis ``n``), the value array has length 3 with indices ``0→n=10``,
-``1→n=100``, ``2→n=1000``. Multi-axis params are a row-major cartesian
-product; the last axis varies fastest.
+With one parameter ``n`` and three values (10, 100 and 1000), a series has
+three positions. Position 0 corresponds to 10, position 1 to 100 and position
+2 to 1000. For multiple axes, the last axis varies fastest.
 
-Example scalar series::
+Example scalar series:
+
+::
 
    [[1, 1.2e-5], [2, 1.21e-5], [3, null], [4, 1.19e-5]]
 
-Example multi-param series (``n ∈ {10,100,1000}``)::
+Example multi-param series (``n in {10,100,1000}``):
+
+::
 
    [
      [1, [1.0e-6, 1.0e-5, 1.0e-4]],
@@ -143,23 +155,25 @@ Example multi-param series (``n ∈ {10,100,1000}``)::
    ]
 
 ``regressions.json``
---------------------
+====================
 
-Optional. Written by ASV's regressions publisher. Top-level::
+Optional. Written by ASV's regressions publisher. Top-level:
 
-   { "regressions": [ entry, … ] }
+::
+
+   { "regressions": [ entry, ... ] }
 
 Each ``entry`` is a 7-tuple:
 
-.. code-block:: text
+.. code:: text
 
    [
-     entry_name,       # str  — benchmark name, may include "(param=…)" suffix
-     graph_path,       # str  — path to the graph JSON (may be relative)
-     graph_params,     # object — subset of env axes that vary (or all used)
-     param_idx,        # int|null — flat param index, or null if scalar
-     last_value,       # number — latest measured value
-     best_value,       # number — best value after the detected step
+     entry_name,       # str  - benchmark name, may include "(param=...)" suffix
+     graph_path,       # str  - path to the graph JSON (may be relative)
+     graph_params,     # object - subset of env axes that vary (or all used)
+     param_idx,        # int|null - flat param index, or null if scalar
+     last_value,       # number - latest measured value
+     best_value,       # number - best value after the detected step
      jumps             # list of [rev_before|null, rev_after, value_before, value_after]
    ]
 
@@ -168,7 +182,9 @@ regression for lower-is-better metrics). The UI filters by a user-controlled
 threshold on that factor and links each row into Explore with the env filters
 and param index applied.
 
-Example::
+Example:
+
+::
 
    {
      "regressions": [
@@ -184,20 +200,20 @@ Example::
      ]
    }
 
-
-
 ``profiles.json`` (optional sidecar)
-------------------------------------
+====================================
 
 asv-tachyon Explore shows an **Open profile** link when a key matches the
 selected benchmark (prefer ``bench@rev``, fall back to bare ``bench``).
 
 Producers are the **metric plugins**, not this UI package:
 
-* ``asv_bench_tachyon`` — ``sample_*`` metrics + Tachyon flamegraph HTML
-* ``asv_bench_memray`` — ``ray_*`` peak memory + memray HTML
+- ``asv_bench_tachyon`` --- ``sample_*`` metrics + Tachyon flamegraph HTML
+- ``asv_bench_memray`` --- ``ray_*`` peak memory + memray HTML
 
-Typical flow::
+Typical flow:
+
+::
 
    ASV_BENCH_TACHYON_PROFILE=1 asv run --bench sample_
    ASV_BENCH_MEMRAY_PROFILE=1 asv run --bench ray_
@@ -206,7 +222,9 @@ Typical flow::
    python -m asv_bench_memray profiles publish --html-dir .asv/html
    asv-tachyon serve .asv/html --open
 
-Shape::
+Shape:
+
+::
 
    {
      "paths": {
@@ -216,22 +234,22 @@ Shape::
      }
    }
 
-Paths are relative to ``html_dir`` and must be fetchable as static files.
-Both plugins **merge** into the same ``profiles.json`` (last publish wins on
+Paths are relative to ``html_dir`` and must be fetchable as static files. Both
+plugins **merge** into the same ``profiles.json`` (last publish wins on
 duplicate keys).
 
 Adapter checklist (pytest-benchmark, etc.)
-------------------------------------------
+==========================================
 
-1. Emit ``index.json`` with at least ``project``, ``revision_to_hash``,
+#. Emit ``index.json`` with at least ``project``, ``revision_to_hash``,
    ``revision_to_date``, ``params``, ``graph_param_list``, ``benchmarks``.
-2. For every ``graph_param_list`` entry × benchmark, write the graph JSON at
+#. For every ``graph_param_list`` entry x benchmark, write the graph JSON at
    the path convention above.
-3. Use revision integers consistently across ``revision_to_*`` and graph
+#. Use revision integers consistently across ``revision_to_*`` and graph
    points.
-4. Prefer string param values (ASV stores them as strings in
+#. Prefer string param values (ASV stores them as strings in
    ``benchmarks[name].params``).
-5. Optionally emit ``regressions.json`` in the 7-tuple form above.
-6. Point ``asv-tachyon serve`` at the directory — no further conversion.
+#. Optionally emit ``regressions.json`` in the 7-tuple form above.
+#. Point ``asv-tachyon serve`` at the directory --- no further conversion.
 
 The repository ships ``fixtures/sample_site/`` as a minimal valid tree.
