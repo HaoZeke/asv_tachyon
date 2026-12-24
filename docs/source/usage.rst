@@ -1,33 +1,44 @@
-Usage
-=====
+===========================
+Serve or install the viewer
+===========================
 
-Serve
------
 
-.. code-block:: bash
+Serve the published results
+===========================
 
-   asv-tachyon serve [.asv/html] [--host 127.0.0.1] [-p 8765] [--open]
+.. code:: bash
 
-Serves the modern SPA shell over an ``asv publish`` output directory.
-``index.json`` and ``graphs/**`` stay on the data tree; the UI assets are
-loaded from the installed package.
+   asv-tachyon serve .asv/html --host 127.0.0.1 --port 8765 --open
 
-Install into html_dir
----------------------
+Open http://127.0.0.1:8765/ in a browser. The server reads the UI from the
+installed package and serves measurements from the directory you selected.
+Press Ctrl-C to stop it. Omit ``--open`` on a headless machine.
 
-.. code-block:: bash
+If the viewer cannot find ``index.json``, check the directory you passed to
+``serve``. Run ``asv publish`` in the project and use the directory that
+contains both ``index.json`` and ``graphs/``.
 
-   asv-tachyon install .asv/html [--no-backup]
+Install into the result tree
+============================
 
-Copies ``index.html`` + ``assets/`` into the publish directory (optionally
-keeping ``index.legacy.html``). Host with any static server afterward.
+.. code:: bash
 
-Sample site
------------
+   asv-tachyon install .asv/html
+   python -m http.server --directory .asv/html --bind 127.0.0.1 8000
 
-The repository ships ``fixtures/sample_site`` with synthetic graphs so you
-can try every view without running benchmarks:
+Check http://127.0.0.1:8000/ before uploading this directory to your static
+host. The installer copies the UI and keeps the benchmark data. It backs up an
+existing ``index.html`` as ``index.legacy.html`` unless that backup already
+exists or you pass ``--no-backup``. The backup covers only the HTML file. Keep
+a copy of the whole published tree to restore the original viewer and assets
+together.
 
-.. code-block:: bash
+Try the sample site
+===================
+
+In a source checkout, use the synthetic graphs to inspect the views without
+running benchmarks.
+
+.. code:: bash
 
    asv-tachyon serve fixtures/sample_site --open

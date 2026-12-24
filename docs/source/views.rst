@@ -1,74 +1,58 @@
-Views
-=====
+=======================
+Read a benchmark result
+=======================
+
 
 Overview
---------
+========
 
-Sparkline tiles for every benchmark, filtered by the published ``params``
-(machine, branch, python, …). Search matches name or type.
+Each tile plots one benchmark. Filter by machine, branch and Python version
+using the values in ``params``. Search by benchmark name or type.
 
 .. image:: _static/overview.jpg
-   :alt: Overview view
-   :class: hero-shot
-   :width: 100%
+   :alt: Sparkline tiles for the selected environment
 
-Explore
--------
+Explore a benchmark
+===================
 
-Full uPlot series for a single benchmark. Env filters (machine, branch, python,
-…) are **preserved** when switching benchmarks; the URL hash records view,
-selected bench, and filters for shareable links.
+Select a tile to inspect the complete series in uPlot. The filters persist
+when you switch benchmarks. Copy the URL to share the view, benchmark and
+filters.
 
-When a benchmark declares ``params``, each flat param combination is a separate
-series with a **stable color** (hiding a series does not reshuffle the palette).
-Toggle series from the param chip row.
+Each combination of benchmark parameters has its own colour. Use the parameter
+controls to hide a series. The other colours stay fixed.
 
-Compare
--------
+Compare two results
+===================
 
-Spyglass-style ratios with the same factor semantics as ``asv compare`` /
-asv-spyglass ``compare-many``. Modes:
-
-* **Env columns** — select N entries from ``graph_param_list`` (first selected
-  is the baseline; each further env is a contender column with value + ratio)
-* **Revision pair** — two commits on one env surface
-
-Factor default is ``1.1``. Click a row for an overlay chart of the first two
-env series.
+In the environment comparison, the first selected environment is the baseline.
+Each additional column shows a value and its ratio to that baseline. Select a
+row to overlay the first two series. To isolate a code change, compare two
+revisions in one environment. The default factor is 1.1, with the same
+interpretation as ``asv compare``.
 
 .. image:: _static/compare.jpg
-   :alt: Compare view
-   :class: hero-shot
-   :width: 100%
+   :alt: Before, after and ratio columns in Compare
 
 Regressions
------------
+===========
 
-Loads optional ``regressions.json`` (same 7-tuple feed as the stock ASV site).
-Factor slider / number input filters rows by ``last/best``. Click a row to open
-Explore with the env filters and param index applied.
+This view reads the optional ``regressions.json`` feed from ASV. Set the
+factor to filter on the ratio of the latest value to the best value. Open a
+row to inspect its history in Explore with the same environment and parameter
+index.
 
 Inventory
----------
+=========
 
-SBOM-style lock surface (mirrors ``asv-spyglass env-diff`` / eb-stack
-``stack_diff``):
-
-* **Published envs** — diff ``params`` + machine facts from ``index.json``
-* **Result files** — drop two raw ASV result JSON files for the full
-  requirements matrix
-
-Classifies each component as *added*, *removed*, *version-bumped*, or
-*unchanged*, with KPI cards and a stacked mix bar.
+Use Published environments to compare the machine and ``params`` fields in
+``index.json``. For a complete package comparison, drop two raw ASV result
+files into Result files. The summary counts added, removed, changed and
+unchanged components. Select All kinds to include machine attributes and
+environment names.
 
 .. image:: _static/inventory.jpg
-   :alt: Inventory view
-   :class: hero-shot
-   :width: 100%
+   :alt: Package versions side by side for two result files
 
 .. image:: _static/inventory-all-kinds.jpg
-   :alt: Inventory with all kinds
-   :class: hero-shot
-   :width: 100%
-
-*All kinds* also surfaces env name and machine attributes when they differ.
+   :alt: Differences in environment names and machine attributes
