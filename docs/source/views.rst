@@ -12,8 +12,8 @@ using the values in ``params``. Search by benchmark name or type.
 .. image:: _static/overview.jpg
    :alt: Sparkline tiles for the selected environment
 
-Explore
-=======
+Explore a benchmark
+===================
 
 Select a tile to inspect the complete series in uPlot. The filters persist
 when you switch benchmarks. Copy the URL to share the view, benchmark and
@@ -22,8 +22,8 @@ filters.
 Each combination of benchmark parameters has its own colour. Use the parameter
 controls to hide a series. The other colours stay fixed.
 
-Compare
-=======
+Compare two results
+===================
 
 In the environment comparison, the first selected environment is the baseline.
 Each additional column shows a value and its ratio to that baseline. Select a
