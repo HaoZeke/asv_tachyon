@@ -25,6 +25,7 @@ from asv_tachyon.util import TachyonError, open_path
 try:
     from asv.asv_profiling import ProfilerGui as _ProfilerGui
 except ImportError:  # pragma: no cover - unit tests without asv installed
+
     class _ProfilerGui:  # type: ignore[no-redef]
         name = ""
         description = ""
@@ -49,7 +50,7 @@ def _looks_like_cprofile(path: Path) -> bool:
     try:
         obj = marshal.loads(data)
         return isinstance(obj, dict)
-    except Exception:
+    except (EOFError, TypeError, ValueError):
         return False
 
 
@@ -62,7 +63,7 @@ def _looks_like_html(path: Path) -> bool:
         head = path.read_bytes()[:64].lstrip().lower()
     except OSError:
         return False
-    return head.startswith(b"<!doctype") or head.startswith(b"<html")
+    return head.startswith((b"<!doctype", b"<html"))
 
 
 class TachyonGui(_ProfilerGui):
@@ -97,7 +98,7 @@ class TachyonGui(_ProfilerGui):
                 "  pip install asv_bench_memray    # ray_* + memray HTML\n"
                 "\n"
                 "Both plugins can save profile HTML under .asv/profiles/ and publish\n"
-                "into profiles.json for asv-tachyon Explore \"Open profile\".\n"
+                'into profiles.json for asv-tachyon Explore "Open profile".\n'
                 "\n"
                 "For interactive cProfile GUIs keep using snakeviz:\n"
                 "  asv profile --gui=snakeviz <benchmark>\n"
@@ -113,12 +114,9 @@ class TachyonGui(_ProfilerGui):
             open_path(path)
             return 0
         except TachyonError as exc:
-            try:
-                from asv import util as asv_util
+            from asv import util as asv_util
 
-                raise asv_util.UserError(str(exc)) from exc
-            except ImportError:
-                raise
+            raise asv_util.UserError(str(exc)) from exc
 
 
 class FlamegraphGui(TachyonGui):

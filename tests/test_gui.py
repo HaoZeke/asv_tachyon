@@ -1,5 +1,4 @@
 import marshal
-from pathlib import Path
 
 from asv_tachyon.gui import _looks_like_cprofile, _looks_like_html
 
