@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="teal" data-content_root="./">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Usage - asv-tachyon</title><link rel="shortcut icon" href="_static/favicon.svg"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Views" href="views.html" /><link rel="prev" title="asv-tachyon" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Serve or install the viewer - asv-tachyon</title><link rel="shortcut icon" href="_static/favicon.svg"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Read a benchmark result" href="views.html" /><link rel="prev" title="asv-tachyon" href="index.html" />
       <link rel="canonical" href="https://haozeke.github.io/asv_tachyon/usage.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
@@ -22,11 +22,28 @@
     
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://haozeke.github.io/asv_tachyon/usage.html"/>
-  <meta property="og:title" content="Usage"/>
+  <meta property="og:title" content="Serve or install the viewer"/>
     <meta name="twitter:card" content="summary"/>
   <!-- Antics analytics -->
-<script defer src="https://antics-api.turtletech.us/antics.js" data-token="6e60d963462f40738de59a05a7af1eaa"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script></head>
+<script defer src="https://antics-api.turtletech.us/antics.js" data-token="6e60d963462f40738de59a05a7af1eaa" data-errors="true"></script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script>
+<script defer src="https://snapper.turtletech.us/sembr.js" data-sembr-engine="wasm"></script>
+<style>
+.manual-services{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:1rem 0;max-width:100%;box-sizing:border-box}
+.manual-services a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+.manual-services img{max-width:100%;height:auto}
+html:not([data-sembr]) .manual-services .sembr-toggle{display:none}
+.manual-services button.sembr-toggle{min-height:44px;white-space:normal;color:inherit}
+.manual-services :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.manual-services .service-provider{font-size:.9em;text-decoration:underline}
+@media(max-width:44rem){
+  article,main,.document,.navigation-next,.navigation-prev,.rgdesc-hero span,.rgdesc-btn{min-width:0;overflow-wrap:anywhere}
+  :is(article,main,.document) :is(code,.literal,.sig,.sig-param,.pre):not(pre *){white-space:normal;overflow-wrap:anywhere}
+  .navigation-next,.navigation-prev,.navigation-title,.navigation-prev span,.navigation-next span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  :is(article,main,.document) pre{max-width:100%;overflow-x:auto}
+  :is(article,main,.document) table{display:block;max-width:100%;overflow-x:auto}
+}
+</style></head>
 <body><div class="sy-head">
   <div class="sy-head-blur"></div>
   <div class="sy-head-inner sy-container mx-auto">
@@ -65,9 +82,13 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-lside-inner md:sticky">
       <div class="sy-scrollbar p-6">
         <div class="globaltoc" data-expand-depth="1"><ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Usage</a></li>
-<li class="toctree-l1 _expand"><a class="reference internal" href="views.html">Views</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Serve or install the viewer</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="views.html">Read a benchmark result</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="howto/asv_plugin.html">ASV plugin GUI</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="explanation/sampling_vs_tracing.html">Sampling metrics vs the results UI</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="reference/cli.html">CLI</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="data-contract.html">Data contract</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="contributing/index.html">Contributing</a></li>
 </ul>
         </div>
       </div>
@@ -79,9 +100,9 @@ data-aria-dark="Switch to auto color mode">
       <i class="i-lucide close"></i>
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
-<li><a class="reference internal" href="#serve">Serve</a></li>
-<li><a class="reference internal" href="#install-into-html-dir">Install into html_dir</a></li>
-<li><a class="reference internal" href="#sample-site">Sample site</a></li>
+<li><a class="reference internal" href="#serve-the-published-results">Serve the published results</a></li>
+<li><a class="reference internal" href="#install-into-the-result-tree">Install into the result tree</a></li>
+<li><a class="reference internal" href="#try-the-sample-site">Try the sample site</a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
@@ -99,7 +120,7 @@ data-aria-dark="Switch to auto color mode">
         <span>/</span>
         <meta itemprop="position" content="1" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <strong itemprop="name">Usage</strong>
+        <strong itemprop="name">Serve or install the viewer</strong>
         <meta itemprop="position" content="2" />
       </li></ol>
     <div class="xl:hidden ml-1">
@@ -112,29 +133,37 @@ data-aria-dark="Switch to auto color mode">
 </div><div class="flex flex-col break-words justify-between">
       <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
   <article class="yue" role="main">
-          <section id="usage">
-<h1>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h1>
-<section id="serve">
-<h2>Serve<a class="headerlink" href="#serve" title="Link to this heading">#</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">asv-tachyon<span class="w"> </span>serve<span class="w"> </span><span class="o">[</span>.asv/html<span class="o">]</span><span class="w"> </span><span class="o">[</span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="o">]</span><span class="w"> </span><span class="o">[</span>-p<span class="w"> </span><span class="m">8765</span><span class="o">]</span><span class="w"> </span><span class="o">[</span>--open<span class="o">]</span>
+          <section id="serve-or-install-the-viewer">
+<h1>Serve or install the viewer<a class="headerlink" href="#serve-or-install-the-viewer" title="Link to this heading">#</a></h1>
+<section id="serve-the-published-results">
+<h2>Serve the published results<a class="headerlink" href="#serve-the-published-results" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">asv-tachyon<span class="w"> </span>serve<span class="w"> </span>.asv/html<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8765</span><span class="w"> </span>--open
 </span></pre></div>
 </div>
-<p>Serves the modern SPA shell over an <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">publish</span></code> output directory.
-<code class="docutils literal notranslate"><span class="pre">index.json</span></code> and <code class="docutils literal notranslate"><span class="pre">graphs/**</span></code> stay on the data tree; the UI assets are
-loaded from the installed package.</p>
+<p>Open <a class="reference external" href="http://127.0.0.1:8765/">http://127.0.0.1:8765/</a> in a browser. The server reads the UI from the
+installed package and serves measurements from the directory you selected.
+Press Ctrl-C to stop it. Omit <code class="docutils literal notranslate"><span class="pre">--open</span></code> on a headless machine.</p>
+<p>If the viewer cannot find <code class="docutils literal notranslate"><span class="pre">index.json</span></code>, check the directory you passed to
+<code class="docutils literal notranslate"><span class="pre">serve</span></code>. Run <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">publish</span></code> in the project and use the directory that
+contains both <code class="docutils literal notranslate"><span class="pre">index.json</span></code> and <code class="docutils literal notranslate"><span class="pre">graphs/</span></code>.</p>
 </section>
-<section id="install-into-html-dir">
-<h2>Install into html_dir<a class="headerlink" href="#install-into-html-dir" title="Link to this heading">#</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">asv-tachyon<span class="w"> </span>install<span class="w"> </span>.asv/html<span class="w"> </span><span class="o">[</span>--no-backup<span class="o">]</span>
+<section id="install-into-the-result-tree">
+<h2>Install into the result tree<a class="headerlink" href="#install-into-the-result-tree" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">asv-tachyon<span class="w"> </span>install<span class="w"> </span>.asv/html
+</span><span data-line="2">python<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span>--directory<span class="w"> </span>.asv/html<span class="w"> </span>--bind<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="m">8000</span>
 </span></pre></div>
 </div>
-<p>Copies <code class="docutils literal notranslate"><span class="pre">index.html</span></code> + <code class="docutils literal notranslate"><span class="pre">assets/</span></code> into the publish directory (optionally
-keeping <code class="docutils literal notranslate"><span class="pre">index.legacy.html</span></code>). Host with any static server afterward.</p>
+<p>Check <a class="reference external" href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a> before uploading this directory to your static
+host. The installer copies the UI and keeps the benchmark data. It backs up an
+existing <code class="docutils literal notranslate"><span class="pre">index.html</span></code> as <code class="docutils literal notranslate"><span class="pre">index.legacy.html</span></code> unless that backup already
+exists or you pass <code class="docutils literal notranslate"><span class="pre">--no-backup</span></code>. The backup covers only the HTML file. Keep
+a copy of the whole published tree to restore the original viewer and assets
+together.</p>
 </section>
-<section id="sample-site">
-<h2>Sample site<a class="headerlink" href="#sample-site" title="Link to this heading">#</a></h2>
-<p>The repository ships <code class="docutils literal notranslate"><span class="pre">fixtures/sample_site</span></code> with synthetic graphs so you
-can try every view without running benchmarks:</p>
+<section id="try-the-sample-site">
+<h2>Try the sample site<a class="headerlink" href="#try-the-sample-site" title="Link to this heading">#</a></h2>
+<p>In a source checkout, use the synthetic graphs to inspect the views without
+running benchmarks.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">asv-tachyon<span class="w"> </span>serve<span class="w"> </span>fixtures/sample_site<span class="w"> </span>--open
 </span></pre></div>
 </div>
@@ -156,7 +185,7 @@ can try every view without running benchmarks:</p>
     <a href="views.html">
       <div class="page-info">
         <span>Next</span>
-        <div class="title">Views</div>
+        <div class="title">Read a benchmark result</div>
       </div>
       <i class="i-lucide chevron-right"></i>
     </a>
@@ -166,63 +195,23 @@ can try every view without running benchmarks:</p>
 </div>
 <footer class="sy-foot">
   <div class="sy-foot-inner sy-container mx-auto">
-    <div
-      style="
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
-        color: var(--sy-c-text-weak);
-        font-size: 0.9em;
-      "
-    >
-      <div
-        style="
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 1rem;
-          align-items: center;
-        "
-      >
-        <span style="display: inline-flex; align-items: center; gap: 0.3em">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="1em"
-            height="1em"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M7,20H4V4h3V20z M14,20h-3V12h3V20z M21,20h-3V8h3V20z" />
-          </svg>
-          <span
-            >Analytics by
-            <a
-              href="https://antics.turtletech.us/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: inherit; text-decoration: underline"
-              >antics</a
-            ></span
-          >
-        </span>
-        <span style="display: inline-flex; align-items: center; gap: 0.3em">
-          <span>provided by</span>
-          <span style="display: inline-flex; align-items: center; gap: 0.3em">
-            <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><ellipse cx="32" cy="11" fill="#80D25B" rx="7" ry="9"/><path fill="#80D25B" d="M20.3,46c0,0-3.2,9.9.3,13.8c3.5,3.9 6.1,3.4 6.1-6C26.8,44.3 20.3,46 20.3,46Z"/><path fill="#80D25B" d="M38.3,46c0,0-3.2,9.9.4,13.8c3.5,3.9 6.1,3.4 6.1-6C44.8,44.3 38.3,46 38.3,46Z" transform="matrix(-1 0 0 1 81.8 0)"/><path fill="#80D25B" d="M20.6,21.2c0,0-6.7-5.8-10.5-5.2C6.2,16.7 6,22.2 6,24c0,1.8 1.8,13.3 3.8,12.5c2-0.8 4-8.5 4-8.5c1.9,2.3 4.8,2.5 4.8,2.5L20.6,21.2Z"/><path fill="#80D25B" d="M57.6,21.2c0,0-6.6-5.8-10.5-5.2C43.2,16.7 43,22.2 43,24c0,1.8 1.8,13.3 3.8,12.5c2-0.8 4-8.5 4-8.5c1.9,2.3 4.8,2.5 4.8,2.5L57.6,21.2Z" transform="matrix(-1 0 0 1 100.623 0)"/><path fill="#BD7575" stroke="#595959" stroke-linecap="round" stroke-width="2" d="M32,53C40.8,53 48,44.5 48,34C48,23.5 46.7,17 32,17C17.3,17 16,23.5 16,34C16,44.5 23.2,53 32,53Z"/><polygon fill="#BD7575" stroke="#595959" stroke-linecap="round" stroke-width="2" points="32 22 38.9 26 38.9 34 32 38 25.1 34 25.1 26"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M30,8C28.9,8 28,8.9 28,10"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M36,8C34.9,8 34,8.9 34,10" transform="matrix(-1 0 0 1 70 0)"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M32.1,38.2L32.1,52.4M32,21.7L32,17M25.2,26L17.7,23.1M25.1,34.2L16.8,38.9"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M46.2,26L38.7,23.1" transform="matrix(-1 0 0 1 84.951 0)"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M47.1,34.2L38.8,38.9" transform="matrix(-1 0 0 1 85.891 0)"/></g></svg>
-            <a
-              href="https://turtletech.us/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: inherit; text-decoration: underline"
-              >TurtleTech ehf</a
-            >
-          </span>
-        </span>
-      </div>
+    <div class="manual-services" role="group" aria-label="Reading, citations and statistics">
+      <a href="https://antics.turtletech.us/share/35d2616a-0472-4c63-ab67-d9e1bac18f39">
+        <img src="_static/badges/antics-badge.svg" alt="Stats by Antics" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://scimap.rgoswami.me/reports/asv_tachyon#adoption">
+        <img src="_static/badges/meerkat-badge.svg" alt="Tracked with Meerkat" width="188" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://scimap.rgoswami.me/reports/asv_tachyon#citation">
+        <img src="_static/badges/ookcite-badge.svg" alt="Cite with OokCite" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://snapper.turtletech.us/community/">
+        <img src="_static/badges/snapper-badge.svg" alt="Read with Snapper" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <button type="button" class="sembr-toggle" aria-pressed="false">
+        One sentence per line <span class="sembr-state">off</span>
+      </button>
+      <a class="service-provider" href="https://turtletech.us/">TurtleTech ehf</a>
     </div>
     <div class="sy-foot-reserved md:flex justify-between items-center">
       <div class="sy-foot-copyright"><p>2026, Rohit Goswami</p>
@@ -241,7 +230,7 @@ can try every view without running benchmarks:</p>
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=7c2225da"></script>
+      <script src="_static/documentation_options.js?v=68bbaecc"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/shibuya.js?v=50760d75"></script></body>

@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="teal" data-content_root="./">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>asv-tachyon</title><link rel="shortcut icon" href="_static/favicon.svg"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Usage" href="usage.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>asv-tachyon</title><link rel="shortcut icon" href="_static/favicon.svg"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Serve or install the viewer" href="usage.html" />
       <link rel="canonical" href="https://haozeke.github.io/asv_tachyon/" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
@@ -25,8 +25,25 @@
   <meta property="og:title" content="asv-tachyon"/>
     <meta name="twitter:card" content="summary"/>
   <!-- Antics analytics -->
-<script defer src="https://antics-api.turtletech.us/antics.js" data-token="6e60d963462f40738de59a05a7af1eaa"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script></head>
+<script defer src="https://antics-api.turtletech.us/antics.js" data-token="6e60d963462f40738de59a05a7af1eaa" data-errors="true"></script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script>
+<script defer src="https://snapper.turtletech.us/sembr.js" data-sembr-engine="wasm"></script>
+<style>
+.manual-services{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:1rem 0;max-width:100%;box-sizing:border-box}
+.manual-services a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+.manual-services img{max-width:100%;height:auto}
+html:not([data-sembr]) .manual-services .sembr-toggle{display:none}
+.manual-services button.sembr-toggle{min-height:44px;white-space:normal;color:inherit}
+.manual-services :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.manual-services .service-provider{font-size:.9em;text-decoration:underline}
+@media(max-width:44rem){
+  article,main,.document,.navigation-next,.navigation-prev,.rgdesc-hero span,.rgdesc-btn{min-width:0;overflow-wrap:anywhere}
+  :is(article,main,.document) :is(code,.literal,.sig,.sig-param,.pre):not(pre *){white-space:normal;overflow-wrap:anywhere}
+  .navigation-next,.navigation-prev,.navigation-title,.navigation-prev span,.navigation-next span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  :is(article,main,.document) pre{max-width:100%;overflow-x:auto}
+  :is(article,main,.document) table{display:block;max-width:100%;overflow-x:auto}
+}
+</style></head>
 <body><div class="sy-head">
   <div class="sy-head-blur"></div>
   <div class="sy-head-inner sy-container mx-auto">
@@ -65,9 +82,13 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-lside-inner md:sticky">
       <div class="sy-scrollbar p-6">
         <div class="globaltoc" data-expand-depth="1"><ul>
-<li class="toctree-l1 _expand"><a class="reference internal" href="usage.html">Usage</a></li>
-<li class="toctree-l1 _expand"><a class="reference internal" href="views.html">Views</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="usage.html">Serve or install the viewer</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="views.html">Read a benchmark result</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="howto/asv_plugin.html">ASV plugin GUI</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="explanation/sampling_vs_tracing.html">Sampling metrics vs the results UI</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="reference/cli.html">CLI</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="data-contract.html">Data contract</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="contributing/index.html">Contributing</a></li>
 </ul>
         </div>
       </div>
@@ -79,10 +100,9 @@ data-aria-dark="Switch to auto color mode">
       <i class="i-lucide close"></i>
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
-<li><a class="reference internal" href="#install">Install</a></li>
-<li><a class="reference internal" href="#views">Views</a></li>
-<li><a class="reference internal" href="#ecosystem">Ecosystem</a></li>
-<li><a class="reference internal" href="#indices">Indices</a></li>
+<li><a class="reference internal" href="#inspect-a-benchmark">Inspect a benchmark</a></li>
+<li><a class="reference internal" href="#publish-a-static-copy">Publish a static copy</a></li>
+<li><a class="reference internal" href="#choose-a-tool">Choose a tool</a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
@@ -111,61 +131,70 @@ data-aria-dark="Switch to auto color mode">
   <article class="yue" role="main">
           <section id="asv-tachyon">
 <h1>asv-tachyon<a class="headerlink" href="#asv-tachyon" title="Link to this heading">#</a></h1>
-<p><strong>Modern web UI for airspeed velocity results.</strong></p>
-<p>Drop-in shell over the same static tree <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">publish</span></code> already writes
-(<code class="docutils literal notranslate"><span class="pre">index.json</span></code>, <code class="docutils literal notranslate"><span class="pre">graphs/**</span></code>, <code class="docutils literal notranslate"><span class="pre">regressions.json</span></code>). No server-side app,
-no new result format.</p>
-<p>
-  <img class="hero-shot" src="_static/overview.jpg"
-       alt="asv-tachyon Overview — performance atlas with sparklines"
-       width="100%" />
-</p>
-<p style="text-align:center;opacity:0.75"><em>Overview — sparkline tiles over published ASV graphs</em></p><section id="install">
-<h2>Install<a class="headerlink" href="#install" title="Link to this heading">#</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">pip<span class="w"> </span>install<span class="w"> </span>asv-tachyon
+<p>Open an Airspeed Velocity (ASV) benchmark site, compare two revisions and
+trace a change back to the environment that produced it. The viewer reads the
+<code class="docutils literal notranslate"><span class="pre">index.json</span></code>, <code class="docutils literal notranslate"><span class="pre">graphs/</span></code> and <code class="docutils literal notranslate"><span class="pre">regressions.json</span></code> files from
+<code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">publish</span></code>.</p>
+<section id="inspect-a-benchmark">
+<h2>Inspect a benchmark<a class="headerlink" href="#inspect-a-benchmark" title="Link to this heading">#</a></h2>
+<p>Install the viewer in your ASV environment and run these commands in the
+directory that contains your ASV configuration. Substitute the <code class="docutils literal notranslate"><span class="pre">html_dir</span></code>
+from that configuration if it differs from <code class="docutils literal notranslate"><span class="pre">.asv/html</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>asv-tachyon
 </span><span data-line="2">asv<span class="w"> </span>publish
 </span><span data-line="3">asv-tachyon<span class="w"> </span>serve<span class="w"> </span>.asv/html<span class="w"> </span>--open
 </span></pre></div>
 </div>
-<p>Or replace the legacy <code class="docutils literal notranslate"><span class="pre">index.html</span></code> in place:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">asv-tachyon<span class="w"> </span>install<span class="w"> </span>.asv/html
-</span><span data-line="2">asv-tachyon<span class="w"> </span>serve<span class="w"> </span>.asv/html
-</span></pre></div>
-</div>
-<p>Demo without a project:</p>
+<p>In Overview, select a benchmark with measurements at two or more revisions. In
+Explore, check the machine and parameter values. Compare two revisions with
+those settings fixed. In Inventory, check for changes to the installed
+packages before attributing a timing difference to the code.</p>
+<a class="hero-shot reference internal image-reference" href="_images/overview.jpg"><img alt="Overview with one sparkline per benchmark" class="hero-shot" src="_images/overview.jpg" style="width: 100%;" />
+</a>
+<p>From a source checkout, try the same steps with the sample results.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">asv-tachyon<span class="w"> </span>serve<span class="w"> </span>fixtures/sample_site<span class="w"> </span>--open
 </span></pre></div>
 </div>
 </section>
-<section id="views">
-<h2>Views<a class="headerlink" href="#views" title="Link to this heading">#</a></h2>
-<div class="gallery">
-  <figure>
-    <img src="_static/compare.jpg" alt="Compare view" />
-    <figcaption><strong>Compare</strong> — spyglass-style Before / After / Ratio</figcaption>
-  </figure>
-  <figure>
-    <img src="_static/inventory.jpg" alt="Inventory view" />
-    <figcaption><strong>Inventory</strong> — SBOM-style env lock diffs</figcaption>
-  </figure>
-</div><ul class="simple">
-<li><p><strong>Overview</strong> — fluid sparkline atlas, search, light/dark themes</p></li>
-<li><p><strong>Explore</strong> — full uPlot series, recent points, source snippet</p></li>
-<li><p><strong>Compare</strong> — pairwise ratios with the same factor semantics as
-<code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">compare</span></code> / asv-spyglass (env or revision pairs)</p></li>
-<li><p><strong>Regressions</strong> — <code class="docutils literal notranslate"><span class="pre">regressions.json</span></code> table with interactive factor threshold</p></li>
-<li><p><strong>Inventory</strong> — added / removed / version-bumped over published params
-or two dropped ASV result JSON files (same classify as
-<code class="docutils literal notranslate"><span class="pre">asv-spyglass</span> <span class="pre">env-diff</span></code>)</p></li>
-</ul>
+<section id="publish-a-static-copy">
+<h2>Publish a static copy<a class="headerlink" href="#publish-a-static-copy" title="Link to this heading">#</a></h2>
+<p>Run <code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">install</span> <span class="pre">.asv/html</span></code> to replace the published viewer. The
+command replaces the assets directory. Keep a separate copy of any custom
+assets. See the usage guide for the backup rules.</p>
 </section>
-<section id="ecosystem">
-<h2>Ecosystem<a class="headerlink" href="#ecosystem" title="Link to this heading">#</a></h2>
+<section id="choose-a-tool">
+<h2>Choose a tool<a class="headerlink" href="#choose-a-tool" title="Link to this heading">#</a></h2>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">asv</span></code></p></td>
+<td><p>Run benchmarks and publish the result tree.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">asv-tachyon</span></code></p></td>
+<td><p>Explore the published results in a browser.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">asv-spyglass</span></code></p></td>
+<td><p>Compare results and inspect environment differences.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">asv-perch</span></code></p></td>
+<td><p>Post comparison tables on pull requests.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">asv_bench_tachyon</span></code></p></td>
+<td><p>Collect sampling metrics and profiles.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">asv_bench_memray</span></code></p></td>
+<td><p>Collect peak memory metrics and profiles.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <div class="toctree-wrapper compound">
 </div>
-</section>
-<section id="indices">
-<h2>Indices<a class="headerlink" href="#indices" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
 <li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
@@ -182,7 +211,7 @@ or two dropped ASV result JSON files (same classify as
     <a href="usage.html">
       <div class="page-info">
         <span>Next</span>
-        <div class="title">Usage</div>
+        <div class="title">Serve or install the viewer</div>
       </div>
       <i class="i-lucide chevron-right"></i>
     </a>
@@ -192,63 +221,23 @@ or two dropped ASV result JSON files (same classify as
 </div>
 <footer class="sy-foot">
   <div class="sy-foot-inner sy-container mx-auto">
-    <div
-      style="
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
-        color: var(--sy-c-text-weak);
-        font-size: 0.9em;
-      "
-    >
-      <div
-        style="
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 1rem;
-          align-items: center;
-        "
-      >
-        <span style="display: inline-flex; align-items: center; gap: 0.3em">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="1em"
-            height="1em"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M7,20H4V4h3V20z M14,20h-3V12h3V20z M21,20h-3V8h3V20z" />
-          </svg>
-          <span
-            >Analytics by
-            <a
-              href="https://antics.turtletech.us/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: inherit; text-decoration: underline"
-              >antics</a
-            ></span
-          >
-        </span>
-        <span style="display: inline-flex; align-items: center; gap: 0.3em">
-          <span>provided by</span>
-          <span style="display: inline-flex; align-items: center; gap: 0.3em">
-            <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><ellipse cx="32" cy="11" fill="#80D25B" rx="7" ry="9"/><path fill="#80D25B" d="M20.3,46c0,0-3.2,9.9.3,13.8c3.5,3.9 6.1,3.4 6.1-6C26.8,44.3 20.3,46 20.3,46Z"/><path fill="#80D25B" d="M38.3,46c0,0-3.2,9.9.4,13.8c3.5,3.9 6.1,3.4 6.1-6C44.8,44.3 38.3,46 38.3,46Z" transform="matrix(-1 0 0 1 81.8 0)"/><path fill="#80D25B" d="M20.6,21.2c0,0-6.7-5.8-10.5-5.2C6.2,16.7 6,22.2 6,24c0,1.8 1.8,13.3 3.8,12.5c2-0.8 4-8.5 4-8.5c1.9,2.3 4.8,2.5 4.8,2.5L20.6,21.2Z"/><path fill="#80D25B" d="M57.6,21.2c0,0-6.6-5.8-10.5-5.2C43.2,16.7 43,22.2 43,24c0,1.8 1.8,13.3 3.8,12.5c2-0.8 4-8.5 4-8.5c1.9,2.3 4.8,2.5 4.8,2.5L57.6,21.2Z" transform="matrix(-1 0 0 1 100.623 0)"/><path fill="#BD7575" stroke="#595959" stroke-linecap="round" stroke-width="2" d="M32,53C40.8,53 48,44.5 48,34C48,23.5 46.7,17 32,17C17.3,17 16,23.5 16,34C16,44.5 23.2,53 32,53Z"/><polygon fill="#BD7575" stroke="#595959" stroke-linecap="round" stroke-width="2" points="32 22 38.9 26 38.9 34 32 38 25.1 34 25.1 26"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M30,8C28.9,8 28,8.9 28,10"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M36,8C34.9,8 34,8.9 34,10" transform="matrix(-1 0 0 1 70 0)"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M32.1,38.2L32.1,52.4M32,21.7L32,17M25.2,26L17.7,23.1M25.1,34.2L16.8,38.9"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M46.2,26L38.7,23.1" transform="matrix(-1 0 0 1 84.951 0)"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M47.1,34.2L38.8,38.9" transform="matrix(-1 0 0 1 85.891 0)"/></g></svg>
-            <a
-              href="https://turtletech.us/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: inherit; text-decoration: underline"
-              >TurtleTech ehf</a
-            >
-          </span>
-        </span>
-      </div>
+    <div class="manual-services" role="group" aria-label="Reading, citations and statistics">
+      <a href="https://antics.turtletech.us/share/35d2616a-0472-4c63-ab67-d9e1bac18f39">
+        <img src="_static/badges/antics-badge.svg" alt="Stats by Antics" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://scimap.rgoswami.me/reports/asv_tachyon#adoption">
+        <img src="_static/badges/meerkat-badge.svg" alt="Tracked with Meerkat" width="188" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://scimap.rgoswami.me/reports/asv_tachyon#citation">
+        <img src="_static/badges/ookcite-badge.svg" alt="Cite with OokCite" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://snapper.turtletech.us/community/">
+        <img src="_static/badges/snapper-badge.svg" alt="Read with Snapper" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <button type="button" class="sembr-toggle" aria-pressed="false">
+        One sentence per line <span class="sembr-state">off</span>
+      </button>
+      <a class="service-provider" href="https://turtletech.us/">TurtleTech ehf</a>
     </div>
     <div class="sy-foot-reserved md:flex justify-between items-center">
       <div class="sy-foot-copyright"><p>2026, Rohit Goswami</p>
@@ -267,7 +256,7 @@ or two dropped ASV result JSON files (same classify as
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=7c2225da"></script>
+      <script src="_static/documentation_options.js?v=68bbaecc"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/shibuya.js?v=50760d75"></script></body>

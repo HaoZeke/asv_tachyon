@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="teal" data-content_root="./">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Views - asv-tachyon</title><link rel="shortcut icon" href="_static/favicon.svg"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Data contract" href="data-contract.html" /><link rel="prev" title="Usage" href="usage.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Read a benchmark result - asv-tachyon</title><link rel="shortcut icon" href="_static/favicon.svg"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="ASV plugin GUI" href="howto/asv_plugin.html" /><link rel="prev" title="Serve or install the viewer" href="usage.html" />
       <link rel="canonical" href="https://haozeke.github.io/asv_tachyon/views.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
@@ -22,11 +22,28 @@
     
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://haozeke.github.io/asv_tachyon/views.html"/>
-  <meta property="og:title" content="Views"/>
+  <meta property="og:title" content="Read a benchmark result"/>
     <meta name="twitter:card" content="summary"/>
   <!-- Antics analytics -->
-<script defer src="https://antics-api.turtletech.us/antics.js" data-token="6e60d963462f40738de59a05a7af1eaa"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script></head>
+<script defer src="https://antics-api.turtletech.us/antics.js" data-token="6e60d963462f40738de59a05a7af1eaa" data-errors="true"></script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script>
+<script defer src="https://snapper.turtletech.us/sembr.js" data-sembr-engine="wasm"></script>
+<style>
+.manual-services{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:1rem 0;max-width:100%;box-sizing:border-box}
+.manual-services a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+.manual-services img{max-width:100%;height:auto}
+html:not([data-sembr]) .manual-services .sembr-toggle{display:none}
+.manual-services button.sembr-toggle{min-height:44px;white-space:normal;color:inherit}
+.manual-services :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.manual-services .service-provider{font-size:.9em;text-decoration:underline}
+@media(max-width:44rem){
+  article,main,.document,.navigation-next,.navigation-prev,.rgdesc-hero span,.rgdesc-btn{min-width:0;overflow-wrap:anywhere}
+  :is(article,main,.document) :is(code,.literal,.sig,.sig-param,.pre):not(pre *){white-space:normal;overflow-wrap:anywhere}
+  .navigation-next,.navigation-prev,.navigation-title,.navigation-prev span,.navigation-next span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  :is(article,main,.document) pre{max-width:100%;overflow-x:auto}
+  :is(article,main,.document) table{display:block;max-width:100%;overflow-x:auto}
+}
+</style></head>
 <body><div class="sy-head">
   <div class="sy-head-blur"></div>
   <div class="sy-head-inner sy-container mx-auto">
@@ -65,9 +82,13 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-lside-inner md:sticky">
       <div class="sy-scrollbar p-6">
         <div class="globaltoc" data-expand-depth="1"><ul class="current">
-<li class="toctree-l1 _expand"><a class="reference internal" href="usage.html">Usage</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Views</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="usage.html">Serve or install the viewer</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Read a benchmark result</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="howto/asv_plugin.html">ASV plugin GUI</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="explanation/sampling_vs_tracing.html">Sampling metrics vs the results UI</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="reference/cli.html">CLI</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="data-contract.html">Data contract</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="contributing/index.html">Contributing</a></li>
 </ul>
         </div>
       </div>
@@ -80,8 +101,8 @@ data-aria-dark="Switch to auto color mode">
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
 <li><a class="reference internal" href="#overview">Overview</a></li>
-<li><a class="reference internal" href="#explore">Explore</a></li>
-<li><a class="reference internal" href="#compare">Compare</a></li>
+<li><a class="reference internal" href="#explore-a-benchmark">Explore a benchmark</a></li>
+<li><a class="reference internal" href="#compare-two-results">Compare two results</a></li>
 <li><a class="reference internal" href="#regressions">Regressions</a></li>
 <li><a class="reference internal" href="#inventory">Inventory</a></li>
 </ul>
@@ -101,7 +122,7 @@ data-aria-dark="Switch to auto color mode">
         <span>/</span>
         <meta itemprop="position" content="1" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <strong itemprop="name">Views</strong>
+        <strong itemprop="name">Read a benchmark result</strong>
         <meta itemprop="position" content="2" />
       </li></ol>
     <div class="xl:hidden ml-1">
@@ -114,60 +135,47 @@ data-aria-dark="Switch to auto color mode">
 </div><div class="flex flex-col break-words justify-between">
       <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
   <article class="yue" role="main">
-          <section id="views">
-<h1>Views<a class="headerlink" href="#views" title="Link to this heading">#</a></h1>
+          <section id="read-a-benchmark-result">
+<h1>Read a benchmark result<a class="headerlink" href="#read-a-benchmark-result" title="Link to this heading">#</a></h1>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>Sparkline tiles for every benchmark, filtered by the published <code class="docutils literal notranslate"><span class="pre">params</span></code>
-(machine, branch, python, …). Search matches name or type.</p>
-<a class="hero-shot reference internal image-reference" href="_images/overview.jpg"><img alt="Overview view" class="hero-shot" src="_images/overview.jpg" style="width: 100%;" />
-</a>
+<p>Each tile plots one benchmark. Filter by machine, branch and Python version
+using the values in <code class="docutils literal notranslate"><span class="pre">params</span></code>. Search by benchmark name or type.</p>
+<img alt="Sparkline tiles for the selected environment" src="_images/overview.jpg" />
 </section>
-<section id="explore">
-<h2>Explore<a class="headerlink" href="#explore" title="Link to this heading">#</a></h2>
-<p>Full uPlot series for a single benchmark. Env filters (machine, branch, python,
-…) are <strong>preserved</strong> when switching benchmarks; the URL hash records view,
-selected bench, and filters for shareable links.</p>
-<p>When a benchmark declares <code class="docutils literal notranslate"><span class="pre">params</span></code>, each flat param combination is a separate
-series with a <strong>stable color</strong> (hiding a series does not reshuffle the palette).
-Toggle series from the param chip row.</p>
+<section id="explore-a-benchmark">
+<h2>Explore a benchmark<a class="headerlink" href="#explore-a-benchmark" title="Link to this heading">#</a></h2>
+<p>Select a tile to inspect the complete series in uPlot. The filters persist
+when you switch benchmarks. Copy the URL to share the view, benchmark and
+filters.</p>
+<p>Each combination of benchmark parameters has its own colour. Use the parameter
+controls to hide a series. The other colours stay fixed.</p>
 </section>
-<section id="compare">
-<h2>Compare<a class="headerlink" href="#compare" title="Link to this heading">#</a></h2>
-<p>Spyglass-style ratios with the same factor semantics as <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">compare</span></code> /
-asv-spyglass <code class="docutils literal notranslate"><span class="pre">compare-many</span></code>. Modes:</p>
-<ul class="simple">
-<li><p><strong>Env columns</strong> — select N entries from <code class="docutils literal notranslate"><span class="pre">graph_param_list</span></code> (first selected
-is the baseline; each further env is a contender column with value + ratio)</p></li>
-<li><p><strong>Revision pair</strong> — two commits on one env surface</p></li>
-</ul>
-<p>Factor default is <code class="docutils literal notranslate"><span class="pre">1.1</span></code>. Click a row for an overlay chart of the first two
-env series.</p>
-<a class="hero-shot reference internal image-reference" href="_images/compare.jpg"><img alt="Compare view" class="hero-shot" src="_images/compare.jpg" style="width: 100%;" />
-</a>
+<section id="compare-two-results">
+<h2>Compare two results<a class="headerlink" href="#compare-two-results" title="Link to this heading">#</a></h2>
+<p>In the environment comparison, the first selected environment is the baseline.
+Each additional column shows a value and its ratio to that baseline. Select a
+row to overlay the first two series. To isolate a code change, compare two
+revisions in one environment. The default factor is 1.1, with the same
+interpretation as <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">compare</span></code>.</p>
+<img alt="Before, after and ratio columns in Compare" src="_images/compare.jpg" />
 </section>
 <section id="regressions">
 <h2>Regressions<a class="headerlink" href="#regressions" title="Link to this heading">#</a></h2>
-<p>Loads optional <code class="docutils literal notranslate"><span class="pre">regressions.json</span></code> (same 7-tuple feed as the stock ASV site).
-Factor slider / number input filters rows by <code class="docutils literal notranslate"><span class="pre">last/best</span></code>. Click a row to open
-Explore with the env filters and param index applied.</p>
+<p>This view reads the optional <code class="docutils literal notranslate"><span class="pre">regressions.json</span></code> feed from ASV. Set the
+factor to filter on the ratio of the latest value to the best value. Open a
+row to inspect its history in Explore with the same environment and parameter
+index.</p>
 </section>
 <section id="inventory">
 <h2>Inventory<a class="headerlink" href="#inventory" title="Link to this heading">#</a></h2>
-<p>SBOM-style lock surface (mirrors <code class="docutils literal notranslate"><span class="pre">asv-spyglass</span> <span class="pre">env-diff</span></code> / eb-stack
-<code class="docutils literal notranslate"><span class="pre">stack_diff</span></code>):</p>
-<ul class="simple">
-<li><p><strong>Published envs</strong> — diff <code class="docutils literal notranslate"><span class="pre">params</span></code> + machine facts from <code class="docutils literal notranslate"><span class="pre">index.json</span></code></p></li>
-<li><p><strong>Result files</strong> — drop two raw ASV result JSON files for the full
-requirements matrix</p></li>
-</ul>
-<p>Classifies each component as <em>added</em>, <em>removed</em>, <em>version-bumped</em>, or
-<em>unchanged</em>, with KPI cards and a stacked mix bar.</p>
-<a class="hero-shot reference internal image-reference" href="_images/inventory.jpg"><img alt="Inventory view" class="hero-shot" src="_images/inventory.jpg" style="width: 100%;" />
-</a>
-<a class="hero-shot reference internal image-reference" href="_images/inventory-all-kinds.jpg"><img alt="Inventory with all kinds" class="hero-shot" src="_images/inventory-all-kinds.jpg" style="width: 100%;" />
-</a>
-<p><em>All kinds</em> also surfaces env name and machine attributes when they differ.</p>
+<p>Use Published environments to compare the machine and <code class="docutils literal notranslate"><span class="pre">params</span></code> fields in
+<code class="docutils literal notranslate"><span class="pre">index.json</span></code>. For a complete package comparison, drop two raw ASV result
+files into Result files. The summary counts added, removed, changed and
+unchanged components. Select All kinds to include machine attributes and
+environment names.</p>
+<img alt="Package versions side by side for two result files" src="_images/inventory.jpg" />
+<img alt="Differences in environment names and machine attributes" src="_images/inventory-all-kinds.jpg" />
 </section>
 </section>
 
@@ -180,13 +188,13 @@ requirements matrix</p></li>
     <a href="usage.html">
       <i class="i-lucide chevron-left"></i>
       <div class="page-info">
-        <span>Previous</span><div class="title">Usage</div></div>
+        <span>Previous</span><div class="title">Serve or install the viewer</div></div>
     </a>
   </div><div class="navigation-next">
-    <a href="data-contract.html">
+    <a href="howto/asv_plugin.html">
       <div class="page-info">
         <span>Next</span>
-        <div class="title">Data contract</div>
+        <div class="title">ASV plugin GUI</div>
       </div>
       <i class="i-lucide chevron-right"></i>
     </a>
@@ -196,63 +204,23 @@ requirements matrix</p></li>
 </div>
 <footer class="sy-foot">
   <div class="sy-foot-inner sy-container mx-auto">
-    <div
-      style="
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
-        color: var(--sy-c-text-weak);
-        font-size: 0.9em;
-      "
-    >
-      <div
-        style="
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 1rem;
-          align-items: center;
-        "
-      >
-        <span style="display: inline-flex; align-items: center; gap: 0.3em">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="1em"
-            height="1em"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M7,20H4V4h3V20z M14,20h-3V12h3V20z M21,20h-3V8h3V20z" />
-          </svg>
-          <span
-            >Analytics by
-            <a
-              href="https://antics.turtletech.us/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: inherit; text-decoration: underline"
-              >antics</a
-            ></span
-          >
-        </span>
-        <span style="display: inline-flex; align-items: center; gap: 0.3em">
-          <span>provided by</span>
-          <span style="display: inline-flex; align-items: center; gap: 0.3em">
-            <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><ellipse cx="32" cy="11" fill="#80D25B" rx="7" ry="9"/><path fill="#80D25B" d="M20.3,46c0,0-3.2,9.9.3,13.8c3.5,3.9 6.1,3.4 6.1-6C26.8,44.3 20.3,46 20.3,46Z"/><path fill="#80D25B" d="M38.3,46c0,0-3.2,9.9.4,13.8c3.5,3.9 6.1,3.4 6.1-6C44.8,44.3 38.3,46 38.3,46Z" transform="matrix(-1 0 0 1 81.8 0)"/><path fill="#80D25B" d="M20.6,21.2c0,0-6.7-5.8-10.5-5.2C6.2,16.7 6,22.2 6,24c0,1.8 1.8,13.3 3.8,12.5c2-0.8 4-8.5 4-8.5c1.9,2.3 4.8,2.5 4.8,2.5L20.6,21.2Z"/><path fill="#80D25B" d="M57.6,21.2c0,0-6.6-5.8-10.5-5.2C43.2,16.7 43,22.2 43,24c0,1.8 1.8,13.3 3.8,12.5c2-0.8 4-8.5 4-8.5c1.9,2.3 4.8,2.5 4.8,2.5L57.6,21.2Z" transform="matrix(-1 0 0 1 100.623 0)"/><path fill="#BD7575" stroke="#595959" stroke-linecap="round" stroke-width="2" d="M32,53C40.8,53 48,44.5 48,34C48,23.5 46.7,17 32,17C17.3,17 16,23.5 16,34C16,44.5 23.2,53 32,53Z"/><polygon fill="#BD7575" stroke="#595959" stroke-linecap="round" stroke-width="2" points="32 22 38.9 26 38.9 34 32 38 25.1 34 25.1 26"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M30,8C28.9,8 28,8.9 28,10"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M36,8C34.9,8 34,8.9 34,10" transform="matrix(-1 0 0 1 70 0)"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M32.1,38.2L32.1,52.4M32,21.7L32,17M25.2,26L17.7,23.1M25.1,34.2L16.8,38.9"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M46.2,26L38.7,23.1" transform="matrix(-1 0 0 1 84.951 0)"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M47.1,34.2L38.8,38.9" transform="matrix(-1 0 0 1 85.891 0)"/></g></svg>
-            <a
-              href="https://turtletech.us/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: inherit; text-decoration: underline"
-              >TurtleTech ehf</a
-            >
-          </span>
-        </span>
-      </div>
+    <div class="manual-services" role="group" aria-label="Reading, citations and statistics">
+      <a href="https://antics.turtletech.us/share/35d2616a-0472-4c63-ab67-d9e1bac18f39">
+        <img src="_static/badges/antics-badge.svg" alt="Stats by Antics" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://scimap.rgoswami.me/reports/asv_tachyon#adoption">
+        <img src="_static/badges/meerkat-badge.svg" alt="Tracked with Meerkat" width="188" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://scimap.rgoswami.me/reports/asv_tachyon#citation">
+        <img src="_static/badges/ookcite-badge.svg" alt="Cite with OokCite" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://snapper.turtletech.us/community/">
+        <img src="_static/badges/snapper-badge.svg" alt="Read with Snapper" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <button type="button" class="sembr-toggle" aria-pressed="false">
+        One sentence per line <span class="sembr-state">off</span>
+      </button>
+      <a class="service-provider" href="https://turtletech.us/">TurtleTech ehf</a>
     </div>
     <div class="sy-foot-reserved md:flex justify-between items-center">
       <div class="sy-foot-copyright"><p>2026, Rohit Goswami</p>
@@ -271,7 +239,7 @@ requirements matrix</p></li>
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=7c2225da"></script>
+      <script src="_static/documentation_options.js?v=68bbaecc"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/shibuya.js?v=50760d75"></script></body>

@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="teal" data-content_root="./">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Data contract - asv-tachyon</title><link rel="shortcut icon" href="_static/favicon.svg"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="prev" title="Views" href="views.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Data contract - asv-tachyon</title><link rel="shortcut icon" href="_static/favicon.svg"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Contributing" href="contributing/index.html" /><link rel="prev" title="CLI" href="reference/cli.html" />
       <link rel="canonical" href="https://haozeke.github.io/asv_tachyon/data-contract.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
@@ -25,8 +25,25 @@
   <meta property="og:title" content="Data contract"/>
     <meta name="twitter:card" content="summary"/>
   <!-- Antics analytics -->
-<script defer src="https://antics-api.turtletech.us/antics.js" data-token="6e60d963462f40738de59a05a7af1eaa"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script></head>
+<script defer src="https://antics-api.turtletech.us/antics.js" data-token="6e60d963462f40738de59a05a7af1eaa" data-errors="true"></script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script>
+<script defer src="https://snapper.turtletech.us/sembr.js" data-sembr-engine="wasm"></script>
+<style>
+.manual-services{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:1rem 0;max-width:100%;box-sizing:border-box}
+.manual-services a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+.manual-services img{max-width:100%;height:auto}
+html:not([data-sembr]) .manual-services .sembr-toggle{display:none}
+.manual-services button.sembr-toggle{min-height:44px;white-space:normal;color:inherit}
+.manual-services :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.manual-services .service-provider{font-size:.9em;text-decoration:underline}
+@media(max-width:44rem){
+  article,main,.document,.navigation-next,.navigation-prev,.rgdesc-hero span,.rgdesc-btn{min-width:0;overflow-wrap:anywhere}
+  :is(article,main,.document) :is(code,.literal,.sig,.sig-param,.pre):not(pre *){white-space:normal;overflow-wrap:anywhere}
+  .navigation-next,.navigation-prev,.navigation-title,.navigation-prev span,.navigation-next span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  :is(article,main,.document) pre{max-width:100%;overflow-x:auto}
+  :is(article,main,.document) table{display:block;max-width:100%;overflow-x:auto}
+}
+</style></head>
 <body><div class="sy-head">
   <div class="sy-head-blur"></div>
   <div class="sy-head-inner sy-container mx-auto">
@@ -65,9 +82,13 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-lside-inner md:sticky">
       <div class="sy-scrollbar p-6">
         <div class="globaltoc" data-expand-depth="1"><ul class="current">
-<li class="toctree-l1 _expand"><a class="reference internal" href="usage.html">Usage</a></li>
-<li class="toctree-l1 _expand"><a class="reference internal" href="views.html">Views</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="usage.html">Serve or install the viewer</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="views.html">Read a benchmark result</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="howto/asv_plugin.html">ASV plugin GUI</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="explanation/sampling_vs_tracing.html">Sampling metrics vs the results UI</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="reference/cli.html">CLI</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Data contract</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="contributing/index.html">Contributing</a></li>
 </ul>
         </div>
       </div>
@@ -118,20 +139,21 @@ data-aria-dark="Switch to auto color mode">
   <article class="yue" role="main">
           <section id="data-contract">
 <h1>Data contract<a class="headerlink" href="#data-contract" title="Link to this heading">#</a></h1>
-<p>asv-tachyon is a <strong>static shell</strong> over the tree <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">publish</span></code> already writes.
-Adapters (pytest-benchmark exporters, custom CI publishers, alternate runners)
-only need to emit the same shapes. No server-side API, no second result format.</p>
+<p>asv-tachyon is a <strong>static shell</strong> over the tree <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">publish</span></code> already
+writes. Adapters (pytest-benchmark exporters, custom CI publishers, alternate
+runners) only need to emit the same shapes. No server-side API, no second
+result format.</p>
 <section id="layout">
 <h2>Layout<a class="headerlink" href="#layout" title="Link to this heading">#</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">html_dir</span><span class="o">/</span>
-</span><span data-line="2">  <span class="n">index</span><span class="o">.</span><span class="n">json</span>          <span class="c1"># required — project atlas</span>
-</span><span data-line="3">  <span class="n">graphs</span><span class="o">/</span>             <span class="c1"># required — one JSON series per bench × env</span>
+</span><span data-line="2">  <span class="n">index</span><span class="o">.</span><span class="n">json</span>          <span class="c1"># required - project atlas</span>
+</span><span data-line="3">  <span class="n">graphs</span><span class="o">/</span>             <span class="c1"># required - one JSON series per bench x env</span>
 </span><span data-line="4">    <span class="o">&lt;</span><span class="n">param</span><span class="o">-</span><span class="n">key</span><span class="o">&gt;-&lt;</span><span class="n">value</span><span class="o">&gt;/.../&lt;</span><span class="n">benchmark</span><span class="o">&gt;.</span><span class="n">json</span>
-</span><span data-line="5">  <span class="n">regressions</span><span class="o">.</span><span class="n">json</span>    <span class="c1"># optional — regression feed</span>
-</span><span data-line="6">  <span class="n">regressions</span><span class="o">.</span><span class="n">xml</span>     <span class="c1"># optional — Atom feed (stock ASV; ignored by UI)</span>
-</span><span data-line="7">  <span class="n">info</span><span class="o">.</span><span class="n">json</span>           <span class="c1"># optional — publish metadata</span>
-</span><span data-line="8">  <span class="n">profiles</span><span class="o">.</span><span class="n">json</span>       <span class="c1"># optional — Explore "Open profile" links</span>
-</span><span data-line="9">  <span class="n">profiles</span><span class="o">/</span>           <span class="c1"># optional — static HTML artifacts referenced above</span>
+</span><span data-line="5">  <span class="n">regressions</span><span class="o">.</span><span class="n">json</span>    <span class="c1"># optional - regression feed</span>
+</span><span data-line="6">  <span class="n">regressions</span><span class="o">.</span><span class="n">xml</span>     <span class="c1"># optional - Atom feed (stock ASV; ignored by UI)</span>
+</span><span data-line="7">  <span class="n">info</span><span class="o">.</span><span class="n">json</span>           <span class="c1"># optional - publish metadata</span>
+</span><span data-line="8">  <span class="n">profiles</span><span class="o">.</span><span class="n">json</span>       <span class="c1"># optional - Explore "Open profile" links</span>
+</span><span data-line="9">  <span class="n">profiles</span><span class="o">/</span>           <span class="c1"># optional - static HTML artifacts referenced above</span>
 </span><span data-line="10">    <span class="n">tachyon</span><span class="o">/</span>          <span class="c1"># from asv_bench_tachyon</span>
 </span><span data-line="11">    <span class="n">memray</span><span class="o">/</span>           <span class="c1"># from asv_bench_memray</span>
 </span></pre></div>
@@ -164,10 +186,10 @@ only need to emit the same shapes. No server-side API, no second result format.<
 <td><p>Short-hash width (default 8)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">revision_to_hash</span></code></p></td>
-<td><p>Map <code class="docutils literal notranslate"><span class="pre">&quot;revision&quot;</span></code> → full commit hash</p></td>
+<td><p>Map <code class="docutils literal notranslate"><span class="pre">&quot;revision&quot;</span></code> -&gt; full commit hash</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">revision_to_date</span></code></p></td>
-<td><p>Map <code class="docutils literal notranslate"><span class="pre">&quot;revision&quot;</span></code> → epoch <strong>milliseconds</strong></p></td>
+<td><p>Map <code class="docutils literal notranslate"><span class="pre">&quot;revision&quot;</span></code> -&gt; epoch <strong>milliseconds</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">params</span></code></p></td>
 <td><p>Matrix axes: <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">axis:</span> <span class="pre">[value,</span> <span class="pre">...]</span> <span class="pre">}</span></code></p></td>
@@ -182,7 +204,7 @@ only need to emit the same shapes. No server-side API, no second result format.<
 <td><p>Optional <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">tag:</span> <span class="pre">revision</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">benchmarks</span></code></p></td>
-<td><p>Map of benchmark name → metadata (see below)</p></td>
+<td><p>Map of benchmark name -&gt; metadata (see below)</p></td>
 </tr>
 </tbody>
 </table>
@@ -200,7 +222,7 @@ only need to emit the same shapes. No server-side API, no second result format.<
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
 </span><span data-line="2">  <span class="s2">"project"</span><span class="p">:</span> <span class="s2">"asv-demo"</span><span class="p">,</span>
 </span><span data-line="3">  <span class="s2">"hash_length"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
-</span><span data-line="4">  <span class="s2">"revision_to_hash"</span><span class="p">:</span> <span class="p">{</span> <span class="s2">"1"</span><span class="p">:</span> <span class="s2">"abc…"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">:</span> <span class="s2">"def…"</span> <span class="p">},</span>
+</span><span data-line="4">  <span class="s2">"revision_to_hash"</span><span class="p">:</span> <span class="p">{</span> <span class="s2">"1"</span><span class="p">:</span> <span class="s2">"abc..."</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">:</span> <span class="s2">"def..."</span> <span class="p">},</span>
 </span><span data-line="5">  <span class="s2">"revision_to_date"</span><span class="p">:</span> <span class="p">{</span> <span class="s2">"1"</span><span class="p">:</span> <span class="mi">1700086400000</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">:</span> <span class="mi">1700172800000</span> <span class="p">},</span>
 </span><span data-line="6">  <span class="s2">"params"</span><span class="p">:</span> <span class="p">{</span>
 </span><span data-line="7">    <span class="s2">"branch"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"main"</span><span class="p">],</span>
@@ -222,7 +244,7 @@ only need to emit the same shapes. No server-side API, no second result format.<
 </span><span data-line="23">      <span class="s2">"unit"</span><span class="p">:</span> <span class="s2">"seconds"</span><span class="p">,</span>
 </span><span data-line="24">      <span class="s2">"params"</span><span class="p">:</span> <span class="p">[],</span>
 </span><span data-line="25">      <span class="s2">"param_names"</span><span class="p">:</span> <span class="p">[],</span>
-</span><span data-line="26">      <span class="s2">"code"</span><span class="p">:</span> <span class="s2">"def time_sort():</span><span class="se">\n</span><span class="s2">    …</span><span class="se">\n</span><span class="s2">"</span>
+</span><span data-line="26">      <span class="s2">"code"</span><span class="p">:</span> <span class="s2">"def time_sort():</span><span class="se">\n</span><span class="s2">    ...</span><span class="se">\n</span><span class="s2">"</span>
 </span><span data-line="27">    <span class="p">},</span>
 </span><span data-line="28">    <span class="s2">"time_keys"</span><span class="p">:</span> <span class="p">{</span>
 </span><span data-line="29">      <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"time_keys"</span><span class="p">,</span>
@@ -239,7 +261,7 @@ only need to emit the same shapes. No server-side API, no second result format.<
 <section id="graph-path-convention">
 <h2>Graph path convention<a class="headerlink" href="#graph-path-convention" title="Link to this heading">#</a></h2>
 <p>For each entry in <code class="docutils literal notranslate"><span class="pre">graph_param_list</span></code> and each benchmark name, publish:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">graphs/&lt;axis&gt;-&lt;value&gt;/…/&lt;benchmark&gt;.json
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">graphs</span><span class="o">/&lt;</span><span class="n">axis</span><span class="o">&gt;-&lt;</span><span class="n">value</span><span class="o">&gt;/.../&lt;</span><span class="n">benchmark</span><span class="o">&gt;.</span><span class="n">json</span>
 </span></pre></div>
 </div>
 <p>Rules (mirrors stock ASV <code class="docutils literal notranslate"><span class="pre">Graph.path</span></code>):</p>
@@ -249,8 +271,8 @@ only need to emit the same shapes. No server-side API, no second result format.<
 <li><p>Filename is the sanitized benchmark name + <code class="docutils literal notranslate"><span class="pre">.json</span></code>.</p></li>
 <li><p>Characters <code class="docutils literal notranslate"><span class="pre">&lt;&gt;:&quot;/\|?*</span></code> and control chars in names/values become <code class="docutils literal notranslate"><span class="pre">_</span></code>.</p></li>
 </ol>
-<p>Example for <code class="docutils literal notranslate"><span class="pre">branch=main</span></code>, <code class="docutils literal notranslate"><span class="pre">machine=cheetah</span></code>, <code class="docutils literal notranslate"><span class="pre">python=3.12</span></code>,
-benchmark <code class="docutils literal notranslate"><span class="pre">time_sort</span></code>:</p>
+<p>Example for <code class="docutils literal notranslate"><span class="pre">branch=main</span></code>, <code class="docutils literal notranslate"><span class="pre">machine=cheetah</span></code>, <code class="docutils literal notranslate"><span class="pre">python=3.12</span></code>, benchmark
+<code class="docutils literal notranslate"><span class="pre">time_sort</span></code>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">graphs</span><span class="o">/</span><span class="n">branch</span><span class="o">-</span><span class="n">main</span><span class="o">/</span><span class="n">machine</span><span class="o">-</span><span class="n">cheetah</span><span class="o">/</span><span class="n">python</span><span class="o">-</span><span class="mf">3.12</span><span class="o">/</span><span class="n">time_sort</span><span class="o">.</span><span class="n">json</span>
 </span></pre></div>
 </div>
@@ -268,15 +290,14 @@ benchmark <code class="docutils literal notranslate"><span class="pre">time_sort
 </ul>
 </li>
 </ul>
-<p>Parameter flattening matches ASV: for <code class="docutils literal notranslate"><span class="pre">params</span> <span class="pre">=</span> <span class="pre">[[&quot;10&quot;,&quot;100&quot;,&quot;1000&quot;]]</span></code>
-(one axis <code class="docutils literal notranslate"><span class="pre">n</span></code>), the value array has length 3 with indices <code class="docutils literal notranslate"><span class="pre">0→n=10</span></code>,
-<code class="docutils literal notranslate"><span class="pre">1→n=100</span></code>, <code class="docutils literal notranslate"><span class="pre">2→n=1000</span></code>. Multi-axis params are a row-major cartesian
-product; the last axis varies fastest.</p>
+<p>With one parameter <code class="docutils literal notranslate"><span class="pre">n</span></code> and three values (10, 100 and 1000), a series has
+three positions. Position 0 corresponds to 10, position 1 to 100 and position
+2 to 1000. For multiple axes, the last axis varies fastest.</p>
 <p>Example scalar series:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.2e-5</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.21e-5</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="n">null</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mf">1.19e-5</span><span class="p">]]</span>
 </span></pre></div>
 </div>
-<p>Example multi-param series (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">∈</span> <span class="pre">{10,100,1000}</span></code>):</p>
+<p>Example multi-param series (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">in</span> <span class="pre">{10,100,1000}</span></code>):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">[</span>
 </span><span data-line="2">  <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0e-6</span><span class="p">,</span> <span class="mf">1.0e-5</span><span class="p">,</span> <span class="mf">1.0e-4</span><span class="p">]],</span>
 </span><span data-line="3">  <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.01e-6</span><span class="p">,</span> <span class="mf">1.01e-5</span><span class="p">,</span> <span class="mf">1.01e-4</span><span class="p">]]</span>
@@ -287,17 +308,17 @@ product; the last axis varies fastest.</p>
 <section id="regressions-json">
 <h2><code class="docutils literal notranslate"><span class="pre">regressions.json</span></code><a class="headerlink" href="#regressions-json" title="Link to this heading">#</a></h2>
 <p>Optional. Written by ASV’s regressions publisher. Top-level:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">{ "regressions": [ entry, … ] }
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span> <span class="s2">"regressions"</span><span class="p">:</span> <span class="p">[</span> <span class="n">entry</span><span class="p">,</span> <span class="o">...</span> <span class="p">]</span> <span class="p">}</span>
 </span></pre></div>
 </div>
 <p>Each <code class="docutils literal notranslate"><span class="pre">entry</span></code> is a 7-tuple:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">[
-</span><span data-line="2">  entry_name,       # str  — benchmark name, may include "(param=…)" suffix
-</span><span data-line="3">  graph_path,       # str  — path to the graph JSON (may be relative)
-</span><span data-line="4">  graph_params,     # object — subset of env axes that vary (or all used)
-</span><span data-line="5">  param_idx,        # int|null — flat param index, or null if scalar
-</span><span data-line="6">  last_value,       # number — latest measured value
-</span><span data-line="7">  best_value,       # number — best value after the detected step
+</span><span data-line="2">  entry_name,       # str  - benchmark name, may include "(param=...)" suffix
+</span><span data-line="3">  graph_path,       # str  - path to the graph JSON (may be relative)
+</span><span data-line="4">  graph_params,     # object - subset of env axes that vary (or all used)
+</span><span data-line="5">  param_idx,        # int|null - flat param index, or null if scalar
+</span><span data-line="6">  last_value,       # number - latest measured value
+</span><span data-line="7">  best_value,       # number - best value after the detected step
 </span><span data-line="8">  jumps             # list of [rev_before|null, rev_after, value_before, value_after]
 </span><span data-line="9">]
 </span></pre></div>
@@ -351,8 +372,8 @@ selected benchmark (prefer <code class="docutils literal notranslate"><span clas
 </span><span data-line="7"><span class="p">}</span>
 </span></pre></div>
 </div>
-<p>Paths are relative to <code class="docutils literal notranslate"><span class="pre">html_dir</span></code> and must be fetchable as static files.
-Both plugins <strong>merge</strong> into the same <code class="docutils literal notranslate"><span class="pre">profiles.json</span></code> (last publish wins on
+<p>Paths are relative to <code class="docutils literal notranslate"><span class="pre">html_dir</span></code> and must be fetchable as static files. Both
+plugins <strong>merge</strong> into the same <code class="docutils literal notranslate"><span class="pre">profiles.json</span></code> (last publish wins on
 duplicate keys).</p>
 </section>
 <section id="adapter-checklist-pytest-benchmark-etc">
@@ -360,7 +381,7 @@ duplicate keys).</p>
 <ol class="arabic simple">
 <li><p>Emit <code class="docutils literal notranslate"><span class="pre">index.json</span></code> with at least <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">revision_to_hash</span></code>,
 <code class="docutils literal notranslate"><span class="pre">revision_to_date</span></code>, <code class="docutils literal notranslate"><span class="pre">params</span></code>, <code class="docutils literal notranslate"><span class="pre">graph_param_list</span></code>, <code class="docutils literal notranslate"><span class="pre">benchmarks</span></code>.</p></li>
-<li><p>For every <code class="docutils literal notranslate"><span class="pre">graph_param_list</span></code> entry × benchmark, write the graph JSON at
+<li><p>For every <code class="docutils literal notranslate"><span class="pre">graph_param_list</span></code> entry x benchmark, write the graph JSON at
 the path convention above.</p></li>
 <li><p>Use revision integers consistently across <code class="docutils literal notranslate"><span class="pre">revision_to_*</span></code> and graph
 points.</p></li>
@@ -379,10 +400,18 @@ points.</p></li>
   </svg>
   <span>Back to top</span>
 </button><div class="navigation flex print:hidden"><div class="navigation-prev">
-    <a href="views.html">
+    <a href="reference/cli.html">
       <i class="i-lucide chevron-left"></i>
       <div class="page-info">
-        <span>Previous</span><div class="title">Views</div></div>
+        <span>Previous</span><div class="title">CLI</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="contributing/index.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Contributing</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
     </a>
   </div></div></div>
     </div>
@@ -390,63 +419,23 @@ points.</p></li>
 </div>
 <footer class="sy-foot">
   <div class="sy-foot-inner sy-container mx-auto">
-    <div
-      style="
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
-        color: var(--sy-c-text-weak);
-        font-size: 0.9em;
-      "
-    >
-      <div
-        style="
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 1rem;
-          align-items: center;
-        "
-      >
-        <span style="display: inline-flex; align-items: center; gap: 0.3em">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="1em"
-            height="1em"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M7,20H4V4h3V20z M14,20h-3V12h3V20z M21,20h-3V8h3V20z" />
-          </svg>
-          <span
-            >Analytics by
-            <a
-              href="https://antics.turtletech.us/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: inherit; text-decoration: underline"
-              >antics</a
-            ></span
-          >
-        </span>
-        <span style="display: inline-flex; align-items: center; gap: 0.3em">
-          <span>provided by</span>
-          <span style="display: inline-flex; align-items: center; gap: 0.3em">
-            <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><ellipse cx="32" cy="11" fill="#80D25B" rx="7" ry="9"/><path fill="#80D25B" d="M20.3,46c0,0-3.2,9.9.3,13.8c3.5,3.9 6.1,3.4 6.1-6C26.8,44.3 20.3,46 20.3,46Z"/><path fill="#80D25B" d="M38.3,46c0,0-3.2,9.9.4,13.8c3.5,3.9 6.1,3.4 6.1-6C44.8,44.3 38.3,46 38.3,46Z" transform="matrix(-1 0 0 1 81.8 0)"/><path fill="#80D25B" d="M20.6,21.2c0,0-6.7-5.8-10.5-5.2C6.2,16.7 6,22.2 6,24c0,1.8 1.8,13.3 3.8,12.5c2-0.8 4-8.5 4-8.5c1.9,2.3 4.8,2.5 4.8,2.5L20.6,21.2Z"/><path fill="#80D25B" d="M57.6,21.2c0,0-6.6-5.8-10.5-5.2C43.2,16.7 43,22.2 43,24c0,1.8 1.8,13.3 3.8,12.5c2-0.8 4-8.5 4-8.5c1.9,2.3 4.8,2.5 4.8,2.5L57.6,21.2Z" transform="matrix(-1 0 0 1 100.623 0)"/><path fill="#BD7575" stroke="#595959" stroke-linecap="round" stroke-width="2" d="M32,53C40.8,53 48,44.5 48,34C48,23.5 46.7,17 32,17C17.3,17 16,23.5 16,34C16,44.5 23.2,53 32,53Z"/><polygon fill="#BD7575" stroke="#595959" stroke-linecap="round" stroke-width="2" points="32 22 38.9 26 38.9 34 32 38 25.1 34 25.1 26"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M30,8C28.9,8 28,8.9 28,10"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M36,8C34.9,8 34,8.9 34,10" transform="matrix(-1 0 0 1 70 0)"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M32.1,38.2L32.1,52.4M32,21.7L32,17M25.2,26L17.7,23.1M25.1,34.2L16.8,38.9"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M46.2,26L38.7,23.1" transform="matrix(-1 0 0 1 84.951 0)"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M47.1,34.2L38.8,38.9" transform="matrix(-1 0 0 1 85.891 0)"/></g></svg>
-            <a
-              href="https://turtletech.us/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: inherit; text-decoration: underline"
-              >TurtleTech ehf</a
-            >
-          </span>
-        </span>
-      </div>
+    <div class="manual-services" role="group" aria-label="Reading, citations and statistics">
+      <a href="https://antics.turtletech.us/share/35d2616a-0472-4c63-ab67-d9e1bac18f39">
+        <img src="_static/badges/antics-badge.svg" alt="Stats by Antics" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://scimap.rgoswami.me/reports/asv_tachyon#adoption">
+        <img src="_static/badges/meerkat-badge.svg" alt="Tracked with Meerkat" width="188" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://scimap.rgoswami.me/reports/asv_tachyon#citation">
+        <img src="_static/badges/ookcite-badge.svg" alt="Cite with OokCite" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <a href="https://snapper.turtletech.us/community/">
+        <img src="_static/badges/snapper-badge.svg" alt="Read with Snapper" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+      </a>
+      <button type="button" class="sembr-toggle" aria-pressed="false">
+        One sentence per line <span class="sembr-state">off</span>
+      </button>
+      <a class="service-provider" href="https://turtletech.us/">TurtleTech ehf</a>
     </div>
     <div class="sy-foot-reserved md:flex justify-between items-center">
       <div class="sy-foot-copyright"><p>2026, Rohit Goswami</p>
@@ -465,7 +454,7 @@ points.</p></li>
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=7c2225da"></script>
+      <script src="_static/documentation_options.js?v=68bbaecc"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/shibuya.js?v=50760d75"></script></body>
