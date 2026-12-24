@@ -32,7 +32,7 @@ def render(org: Path) -> str:
     output = subprocess.run(
         [
             pypandoc.get_pandoc_path(),
-            "--from=org-smart",
+            "--from=org",
             "--to=rst",
             "--standalone",
             "--wrap=auto",
@@ -47,7 +47,9 @@ def render(org: Path) -> str:
     text = re.sub(
         r"(?m)^(   :(?:alt|class|width): [^\n]+)\n(?=\S)", r"\1\n\n", output.stdout
     )
-    return text.strip() + "\n"
+    # The Org reader also expands punctuation outside literal blocks.
+    literal = {0x2014: "---", 0x2026: "..."}
+    return text.translate(literal).strip() + "\n"
 
 
 def main() -> int:
