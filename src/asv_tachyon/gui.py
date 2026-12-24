@@ -25,6 +25,7 @@ from asv_tachyon.util import TachyonError, open_path
 try:
     from asv.asv_profiling import ProfilerGui as _ProfilerGui
 except ImportError:  # pragma: no cover - unit tests without asv installed
+
     class _ProfilerGui:  # type: ignore[no-redef]
         name = ""
         description = ""
@@ -97,7 +98,7 @@ class TachyonGui(_ProfilerGui):
                 "  pip install asv_bench_memray    # ray_* + memray HTML\n"
                 "\n"
                 "Both plugins can save profile HTML under .asv/profiles/ and publish\n"
-                "into profiles.json for asv-tachyon Explore \"Open profile\".\n"
+                'into profiles.json for asv-tachyon Explore "Open profile".\n'
                 "\n"
                 "For interactive cProfile GUIs keep using snakeviz:\n"
                 "  asv profile --gui=snakeviz <benchmark>\n"

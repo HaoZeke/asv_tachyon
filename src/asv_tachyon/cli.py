@@ -43,7 +43,9 @@ def cmd_serve(html_dir: Path, host: str, port: int, open_browser: bool) -> int:
             # Prefer UI assets for app shell; data files stay in html_dir
             clean = path.split("?", 1)[0].split("#", 1)[0]
             if clean in ("/", "/index.html") or clean.startswith("/assets/"):
-                rel = "index.html" if clean in ("/", "/index.html") else clean.lstrip("/")
+                rel = (
+                    "index.html" if clean in ("/", "/index.html") else clean.lstrip("/")
+                )
                 candidate = ui / rel
                 if candidate.exists():
                     return str(candidate)
