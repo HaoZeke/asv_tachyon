@@ -6,6 +6,7 @@
 
 import argparse
 import difflib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -42,7 +43,11 @@ def render(org: Path) -> str:
         encoding="utf-8",
         stdout=subprocess.PIPE,
     )
-    return output.stdout.strip() + "\n"
+    # A raw image directive must end before the next paragraph or heading.
+    text = re.sub(
+        r"(?m)^(   :(?:alt|class|width): [^\n]+)\n(?=\S)", r"\1\n\n", output.stdout
+    )
+    return text.strip() + "\n"
 
 
 def main() -> int:
