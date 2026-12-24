@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import pytest
 
 from asv_tachyon.util import TachyonError, open_path

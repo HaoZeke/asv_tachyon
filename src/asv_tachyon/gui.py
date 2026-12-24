@@ -50,7 +50,7 @@ def _looks_like_cprofile(path: Path) -> bool:
     try:
         obj = marshal.loads(data)
         return isinstance(obj, dict)
-    except Exception:
+    except (EOFError, TypeError, ValueError):
         return False
 
 
@@ -63,7 +63,7 @@ def _looks_like_html(path: Path) -> bool:
         head = path.read_bytes()[:64].lstrip().lower()
     except OSError:
         return False
-    return head.startswith(b"<!doctype") or head.startswith(b"<html")
+    return head.startswith((b"<!doctype", b"<html"))
 
 
 class TachyonGui(_ProfilerGui):
@@ -114,12 +114,9 @@ class TachyonGui(_ProfilerGui):
             open_path(path)
             return 0
         except TachyonError as exc:
-            try:
-                from asv import util as asv_util
+            from asv import util as asv_util
 
-                raise asv_util.UserError(str(exc)) from exc
-            except ImportError:
-                raise
+            raise asv_util.UserError(str(exc)) from exc
 
 
 class FlamegraphGui(TachyonGui):

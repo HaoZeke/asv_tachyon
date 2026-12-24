@@ -3,9 +3,7 @@
 from __future__ import annotations
 
 import argparse
-import functools
 import http.server
-import os
 import shutil
 import sys
 import webbrowser
@@ -52,21 +50,16 @@ def cmd_serve(html_dir: Path, host: str, port: int, open_browser: bool) -> int:
             return super().translate_path(path)
 
         def log_message(self, fmt: str, *args) -> None:
-            sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
+            sys.stderr.write(f"{self.address_string()} - {fmt % args}\n")
 
     # SPA fallback: unknown paths that aren't data still get index.html from UI
     class SPAHandler(Handler):
-        def do_GET(self):  # noqa: N802
+        def do_GET(self):
             path = self.path.split("?", 1)[0]
             # data / graphs / published profile HTML always from html_dir
             if (
-                path.startswith("/graphs/")
-                or path.startswith("/profiles/")
-                or path.startswith("/samples/")
-                or path.endswith(".json")
-                or path.endswith(".xml")
-                or path.endswith(".html")
-                or path.startswith("/assets/")
+                path.startswith(("/graphs/", "/profiles/", "/samples/", "/assets/"))
+                or path.endswith((".json", ".xml", ".html"))
                 or path in ("/", "/index.html")
             ):
                 return super().do_GET()
