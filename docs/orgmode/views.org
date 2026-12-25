@@ -6,10 +6,8 @@
 Each tile plots one benchmark. Filter by machine, branch and Python
 version using the values in =params=. Search by benchmark name or type.
 
-#+begin_export rst
-.. image:: _static/overview.jpg
-   :alt: Sparkline tiles for the selected environment
-#+end_export
+#+attr_rst: :alt Sparkline tiles for the selected environment
+[[file:../images/overview.jpg]]
 
 * Explore a benchmark
 
@@ -28,10 +26,8 @@ baseline. Select a row to overlay the first two series.
 To isolate a code change, compare two revisions in one environment.
 The default factor is 1.1, with the same interpretation as =asv compare=.
 
-#+begin_export rst
-.. image:: _static/compare.jpg
-   :alt: Before, after and ratio columns in Compare
-#+end_export
+#+attr_rst: :alt Before, after and ratio columns in Compare
+[[file:../images/compare.jpg]]
 
 * Regressions
 
@@ -48,10 +44,8 @@ two raw ASV result files into Result files.
 The summary counts added, removed, changed and unchanged components.
 Select All kinds to include machine attributes and environment names.
 
-#+begin_export rst
-.. image:: _static/inventory.jpg
-   :alt: Package versions side by side for two result files
+#+attr_rst: :alt Package versions side by side for two result files
+[[file:../images/inventory.jpg]]
 
-.. image:: _static/inventory-all-kinds.jpg
-   :alt: Differences in environment names and machine attributes
-#+end_export
+#+attr_rst: :alt Differences in environment names and machine attributes
+[[file:../images/inventory-all-kinds.jpg]]

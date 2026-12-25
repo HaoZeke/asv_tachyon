@@ -1,10 +1,9 @@
 [workspace]
 authors = ["Rohit Goswami <rgoswami@ieee.org>"]
 channels = ["conda-forge"]
-description = "Near-zero-overhead Tachyon sampling profiles for ASV benchmarks"
+description = "Web UI for airspeed velocity benchmark results"
 name = "asv_tachyon"
 platforms = ["linux-64", "osx-64", "osx-arm64"]
-version = "0.1.0"
 
 [dependencies]
 python = ">=3.12"
@@ -23,24 +22,14 @@ description = "Run unit tests"
 platforms = ["linux-64"]
 
 [feature.docs.dependencies]
-emacs = ">=30.1,<31"
-sphinx = ">=8.0,<9"
+emacs = ">=30"
+python = ">=3.12"
 
 [feature.docs.pypi-dependencies]
-shibuya = ">=2024.1"
-sphinx-sitemap = ">=2.5"
+meerkat-stats = { git = "https://github.com/TurtleTech-ehf/meerkat", tag = "v0.10.0", extras = ["site"] }
 
-[feature.docs.tasks.mkrst]
-cmd = "emacs --batch --load export.el"
-cwd = "docs"
-description = "Export org files to RST via Emacs ox-rst"
-
-[feature.docs.tasks.sphinxbld]
-cmd = "sphinx-build docs/source/ docs/build"
-depends-on = [{ task = "mkrst", environment = "docs" }]
-
-[feature.docs.tasks.docbld]
-depends-on = ["mkrst", "sphinxbld"]
+[feature.docs.tasks]
+docbld = "sphinx-build -W --keep-going docs/source docs/build"
 
 [environments]
-docs = { features = ["docs"], solve-group = "default" }
+docs = { features = ["docs"], no-default-feature = true }

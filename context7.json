@@ -16,8 +16,7 @@
   "excludeFiles": [
     "CHANGELOG.md",
     "CODE_OF_CONDUCT.md",
-    "LICENSE",
-    "readme_src.org"
+    "LICENSE"
   ],
   "rules": []
 }

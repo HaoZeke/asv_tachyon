@@ -25,12 +25,8 @@ Compare two revisions with those settings fixed.
 In Inventory, check for changes to the installed packages before
 attributing a timing difference to the code.
 
-#+begin_export rst
-.. image:: _static/overview.jpg
-   :class: hero-shot
-   :alt: Overview with one sparkline per benchmark
-   :width: 100%
-#+end_export
+#+attr_rst: :alt Overview with one sparkline per benchmark
+[[file:../images/overview.jpg]]
 
 From a source checkout, try the same steps with the sample results.
 
@@ -67,7 +63,4 @@ any custom assets. See the usage guide for the backup rules.
    reference/cli
    data-contract
    contributing/index
-
-* :ref:`genindex`
-* :ref:`search`
 #+end_export
