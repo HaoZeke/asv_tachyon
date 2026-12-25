@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://haozeke.github.io/asv_tachyon/)
 
-ASV’s built-in site is still jQuery + Flot + Bootstrap 3. **asv-tachyon** is a
+The built-in site of ASV is still jQuery + Flot + Bootstrap 3. **asv-tachyon** is a
 drop-in shell over the same static data that `asv publish` already writes
 (`index.json`, `graphs/**`, `regressions.json`). No server-side app, no new
 result format, no second benchmark type.
@@ -24,8 +24,8 @@ result format, no second benchmark type.
 | **asv-tachyon** | modern UI over that published tree (`serve` / `install`) |
 | **asv-spyglass** | CLI compare + SBOM-style `env-diff` on result files |
 | **asv-perch** | PR comment tables (CI) |
-| **[asv_bench_tachyon](https://github.com/HaoZeke/asv_bench_tachyon)** | `sample_*` sampling metrics + Tachyon flamegraph HTML → `profiles.json` |
-| **[asv_bench_memray](https://github.com/HaoZeke/asv_bench_memray)** | `ray_*` peak-memory metrics + memray HTML → `profiles.json` |
+| **[asv_bench_tachyon](https://github.com/HaoZeke/asv_bench_tachyon)** | `sample_*` sampling metrics + Tachyon flamegraph HTML for `profiles.json` |
+| **[asv_bench_memray](https://github.com/HaoZeke/asv_bench_memray)** | `ray_*` peak-memory metrics + memray HTML for `profiles.json` |
 
 This package is **not** a sampling CLI. Profile *collection* lives in the
 `asv_bench_*` metric plugins; this UI only *displays* published sidecars.
@@ -61,7 +61,7 @@ Demo without a project:
 asv-tachyon serve fixtures/sample_site --open
 ```
 
-Open Explore → select `sample_hot_path` or `ray_alloc` → **Open profile**.
+Open Explore, select `sample_hot_path` or `ray_alloc`, then choose **Open profile**.
 
 ## Profile sidecars (`profiles.json`)
 
@@ -81,7 +81,7 @@ asv-tachyon serve .asv/html --open
 
 | File | Role |
 |------|------|
-| `profiles.json` | `{ "paths": { "<bench>@<rev>": "profiles/…/x.html" } }` |
+| `profiles.json` | `{ "paths": { "<bench>@<rev>": "profiles/.../x.html" } }` |
 | `profiles/tachyon/` | HTML from asv_bench_tachyon |
 | `profiles/memray/` | HTML from asv_bench_memray |
 | `commits.json` | commit subjects for chart tooltips |
@@ -89,11 +89,10 @@ asv-tachyon serve .asv/html --open
 
 ## What you get
 
-- **Overview** — virtualized sparkline atlas, type/machine filter chips
-- **Explore** — uPlot with CI bands, distribution panel, **Open profile**
+- **Overview**: virtualized sparkline atlas, type/machine filter chips
+- **Explore**: uPlot with CI bands, distribution panel, **Open profile**
 - **Heatmap / Grid / Multiples / Compare / Regressions / Inventory**
-- Same data contract as the stock ASV site — see
-  [docs/source/data-contract.rst](docs/source/data-contract.rst)
+- The [data contract](https://haozeke.github.io/asv_tachyon/data-contract.html) of the stock ASV site
 
 ## Optional ASV GUI plugin
 
@@ -107,6 +106,15 @@ asv profile --gui=tachyon path/to/report.html
 
 Opens HTML artifacts only. For cProfile dumps, use snakeviz or collect
 profiles via `asv_bench_tachyon` / `asv_bench_memray`.
+
+## Layout
+
+`src/asv_tachyon` holds the command line and the built viewer, `web` its source, `fixtures` a sample site and `docs/orgmode` the manual.
+
+## Development
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the commands that check a change.
+A maintainer releases as the [shared guide](https://github.com/stackhands/.github/blob/main/RELEASING.md) describes.
 
 ## License
 
