@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haozeke.github.io/asv_tachyon/sitemap.xml
