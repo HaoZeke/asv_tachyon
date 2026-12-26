@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">asv-tachyon</title>
+  <desc id="desc">Open Airspeed Velocity results, compare revisions and trace a benchmark change to its environment with asv-tachyon.</desc>
+  <rect width="1200" height="630" fill="#132137"/>
+  <path d="M712 0h488v630H712z" fill="#b8c2ff"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#faf7ed">
+    <text x="62" y="90" fill="#b8c2ff" font-size="22" font-weight="bold" letter-spacing="4">BENCHMARKS</text>
+    <text x="56" y="285" font-weight="bold" font-size="76" letter-spacing="-3">asv-tachyon</text>
+    <text x="61" y="407" font-size="35">Compare two revisions</text>
+    <text x="61" y="455" font-size="35">of an ASV benchmark.</text>
+    <path d="M62 533h585" stroke="#6b7889"/>
+    <text x="62" y="579" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#b8c2ff">haozeke.github.io/asv_tachyon</text>
+  </g>
+  <g transform="translate(780 140)">
+    <path d="M0 15L350 15" stroke="#767bc6" stroke-width="1"/>
+    <path d="M0 75L350 75" stroke="#767bc6" stroke-width="1"/>
+    <path d="M0 135L350 135" stroke="#767bc6" stroke-width="1"/>
+    <path d="M0 195L350 195" stroke="#767bc6" stroke-width="1"/>
+    <path d="M0 255L350 255" stroke="#767bc6" stroke-width="1"/>
+    <path d="M0 315L350 315" stroke="#767bc6" stroke-width="1"/>
+    <path d="M0 200L50 165" stroke="#faf7ed" stroke-width="6"/>
+    <path d="M50 165L100 180" stroke="#faf7ed" stroke-width="6"/>
+    <path d="M100 180L150 150" stroke="#faf7ed" stroke-width="6"/>
+    <path d="M150 150L200 148" stroke="#faf7ed" stroke-width="6"/>
+    <path d="M200 148L250 128" stroke="#faf7ed" stroke-width="6"/>
+    <path d="M250 128L300 132" stroke="#faf7ed" stroke-width="6"/>
+    <path d="M300 132L350 138" stroke="#faf7ed" stroke-width="6"/>
+    <circle cx="0" cy="200" r="10" fill="#faf7ed"/>
+    <circle cx="50" cy="165" r="10" fill="#faf7ed"/>
+    <circle cx="100" cy="180" r="10" fill="#faf7ed"/>
+    <circle cx="150" cy="150" r="10" fill="#faf7ed"/>
+    <circle cx="200" cy="148" r="10" fill="#faf7ed"/>
+    <circle cx="250" cy="128" r="10" fill="#faf7ed"/>
+    <circle cx="300" cy="132" r="10" fill="#faf7ed"/>
+    <circle cx="350" cy="138" r="10" fill="#faf7ed"/>
+    <path d="M0 242L50 235" stroke="#132137" stroke-width="6"/>
+    <path d="M50 235L100 250" stroke="#132137" stroke-width="6"/>
+    <path d="M100 250L150 220" stroke="#132137" stroke-width="6"/>
+    <path d="M150 220L200 148" stroke="#132137" stroke-width="6"/>
+    <path d="M200 148L250 70" stroke="#132137" stroke-width="6"/>
+    <path d="M250 70L300 74" stroke="#132137" stroke-width="6"/>
+    <path d="M300 74L350 49" stroke="#132137" stroke-width="6"/>
+    <circle cx="0" cy="242" r="10" fill="#132137"/>
+    <circle cx="50" cy="235" r="10" fill="#132137"/>
+    <circle cx="100" cy="250" r="10" fill="#132137"/>
+    <circle cx="150" cy="220" r="10" fill="#132137"/>
+    <circle cx="200" cy="148" r="10" fill="#132137"/>
+    <circle cx="250" cy="70" r="10" fill="#132137"/>
+    <circle cx="300" cy="74" r="10" fill="#132137"/>
+    <circle cx="350" cy="49" r="10" fill="#132137"/>
+  </g>
+</svg>
