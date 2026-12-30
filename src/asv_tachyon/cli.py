@@ -1,4 +1,4 @@
-"""CLI: serve and install the modern ASV results UI over a published html_dir."""
+"""CLI: serve, install, and emit sidecars for the modern ASV results UI."""
 
 from __future__ import annotations
 
@@ -8,6 +8,9 @@ import shutil
 import sys
 import webbrowser
 from pathlib import Path
+
+from asv_tachyon.sidecars import generate_sidecars
+from asv_tachyon.util import TachyonError
 
 
 def _static_dir() -> Path:
@@ -118,6 +121,38 @@ def cmd_install(html_dir: Path, backup: bool) -> int:
     return 0
 
 
+def cmd_sidecars(
+    html_dir: Path,
+    *,
+    repo: Path | None,
+    results_dir: Path | None,
+    include_commits: bool,
+    include_samples: bool,
+) -> int:
+    """Emit commits.json and samples/ sidecars into an asv publish tree."""
+    try:
+        report = generate_sidecars(
+            html_dir,
+            repo=repo,
+            results_dir=results_dir,
+            include_commits=include_commits,
+            include_samples=include_samples,
+        )
+    except TachyonError as exc:
+        raise SystemExit(str(exc)) from exc
+
+    if report.commits_path is not None:
+        print(f"Wrote {report.commits_path} ({report.commits_written} commits)")
+    if include_samples and not any(s.startswith("samples/") for s in report.skipped):
+        print(
+            f"Wrote {report.sample_files_written} sample sidecar(s) "
+            f"({report.sample_points_written} revision points)"
+        )
+    for reason in report.skipped:
+        print(f"Skipped {reason}", file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="asv-tachyon",
@@ -148,11 +183,76 @@ def main(argv: list[str] | None = None) -> int:
         help="Do not keep index.legacy.html",
     )
 
+    p_sidecars = sub.add_parser(
+        "sidecars",
+        help="Generate commits.json and samples/ sidecars into html_dir",
+    )
+    p_sidecars.add_argument(
+        "html_dir_pos",
+        nargs="?",
+        default=None,
+        type=Path,
+        metavar="html_dir",
+        help="Directory from `asv publish` (alternative to --html-dir)",
+    )
+    p_sidecars.add_argument(
+        "--html-dir",
+        type=Path,
+        default=None,
+        help="Directory from `asv publish` (default: .asv/html if present, else .)",
+    )
+    p_sidecars.add_argument(
+        "--repo",
+        type=Path,
+        default=None,
+        help="Git repository for commit subjects (default: current directory)",
+    )
+    p_sidecars.add_argument(
+        "--results-dir",
+        type=Path,
+        default=None,
+        help="ASV results directory (default: <html_dir>/../results or .asv/results)",
+    )
+    p_sidecars.add_argument(
+        "--no-commits",
+        action="store_true",
+        help="Skip generating commits.json",
+    )
+    p_sidecars.add_argument(
+        "--no-samples",
+        action="store_true",
+        help="Skip generating samples/ sidecars",
+    )
+
     args = parser.parse_args(argv)
     if args.cmd == "serve":
         return cmd_serve(args.html_dir, args.host, args.port, args.open)
     if args.cmd == "install":
         return cmd_install(args.html_dir, backup=not args.no_backup)
+    if args.cmd == "sidecars":
+        if (
+            args.html_dir_pos is not None
+            and args.html_dir is not None
+            and args.html_dir_pos.resolve() != args.html_dir.resolve()
+        ):
+            parser.error(
+                "Specify html_dir either positionally or with --html-dir, not both"
+            )
+        target_html = args.html_dir or args.html_dir_pos
+        if target_html is None:
+            default_asv_html = Path(".asv") / "html"
+            target_html = (
+                default_asv_html
+                if (default_asv_html / "index.json").is_file()
+                else Path(".")
+            )
+        return cmd_sidecars(
+            target_html,
+            repo=args.repo,
+            results_dir=args.results_dir,
+            include_commits=not args.no_commits,
+            include_samples=not args.no_samples,
+        )
     return 1
 
 
