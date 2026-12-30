@@ -33,6 +33,20 @@ exists or you pass ``--no-backup``. The backup covers only the HTML file. Keep
 a copy of the whole published tree to restore the original viewer and assets
 together.
 
+Generate sidecars (``commits.json`` and ``samples/``)
+=====================================================
+
+To populate commit-subject tooltips and the sample distribution panel from a
+published tree, run:
+
+.. code:: bash
+
+   asv-tachyon sidecars --html-dir .asv/html
+
+This reads ``index.json`` in ``.asv/html``, resolves commit subjects from the
+current Git repository (override with ``--repo``), and extracts per-revision
+sample arrays from ``.asv/results`` (override with ``--results-dir``).
+
 Try the sample site
 ===================
 
