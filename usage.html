@@ -105,6 +105,7 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
 <li><a class="reference internal" href="#serve-the-published-results">Serve the published results</a></li>
 <li><a class="reference internal" href="#install-into-the-result-tree">Install into the result tree</a></li>
+<li><a class="reference internal" href="#generate-sidecars-commits-json-and-samples">Generate sidecars (<code class="docutils literal notranslate"><span class="pre">commits.json</span></code> and <code class="docutils literal notranslate"><span class="pre">samples/</span></code>)</a></li>
 <li><a class="reference internal" href="#try-the-sample-site">Try the sample site</a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
@@ -162,6 +163,17 @@ existing <code class="docutils literal notranslate"><span class="pre">index.html
 exists or you pass <code class="docutils literal notranslate"><span class="pre">--no-backup</span></code>. The backup covers only the HTML file. Keep
 a copy of the whole published tree to restore the original viewer and assets
 together.</p>
+</section>
+<section id="generate-sidecars-commits-json-and-samples">
+<h2>Generate sidecars (<code class="docutils literal notranslate"><span class="pre">commits.json</span></code> and <code class="docutils literal notranslate"><span class="pre">samples/</span></code>)<a class="headerlink" href="#generate-sidecars-commits-json-and-samples" title="Link to this heading">#</a></h2>
+<p>To populate commit-subject tooltips and the sample distribution panel from a
+published tree, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">asv-tachyon<span class="w"> </span>sidecars<span class="w"> </span>--html-dir<span class="w"> </span>.asv/html
+</span></pre></div>
+</div>
+<p>This reads <code class="docutils literal notranslate"><span class="pre">index.json</span></code> in <code class="docutils literal notranslate"><span class="pre">.asv/html</span></code>, resolves commit subjects from the
+current Git repository (override with <code class="docutils literal notranslate"><span class="pre">--repo</span></code>), and extracts per-revision
+sample arrays from <code class="docutils literal notranslate"><span class="pre">.asv/results</span></code> (override with <code class="docutils literal notranslate"><span class="pre">--results-dir</span></code>).</p>
 </section>
 <section id="try-the-sample-site">
 <h2>Try the sample site<a class="headerlink" href="#try-the-sample-site" title="Link to this heading">#</a></h2>
@@ -233,7 +245,7 @@ running benchmarks.</p>
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=970bb3e6"></script>
+      <script src="_static/documentation_options.js?v=e922b502"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/shibuya.js?v=50760d75"></script></body>

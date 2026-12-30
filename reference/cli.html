@@ -23,8 +23,8 @@
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://haozeke.github.io/asv_tachyon/reference/cli.html"/>
   <meta property="og:title" content="CLI"/><meta property="og:image" content="https://haozeke.github.io/asv_tachyon/_static/preview.png"/>
-    <meta name="description" content="There is no sample / replay CLI here. Sampling metrics and flamegraph artifacts come from asv_bench_tachyon / asv_bench_memray."/>
-    <meta property="og:description" content="There is no sample / replay CLI here. Sampling metrics and flamegraph artifacts come from asv_bench_tachyon / asv_bench_memray."/><meta name="twitter:card" content="summary_large_image"/>
+    <meta name="description" content="sidecars reads index.json in html_dir, resolves commit subjects via git log (--repo, default .) into commits.json, and lifts per-revision sample vectors from ASV..."/>
+    <meta property="og:description" content="sidecars reads index.json in html_dir, resolves commit subjects via git log (--repo, default .) into commits.json, and lifts per-revision sample vectors from ASV..."/><meta name="twitter:card" content="summary_large_image"/>
   <!-- Antics analytics -->
 <script defer src="https://antics-api.turtletech.us/antics.js" data-token="6e60d963462f40738de59a05a7af1eaa" data-errors="true"></script>
 <script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script>
@@ -133,7 +133,7 @@ data-aria-dark="Switch to auto color mode">
   <article class="yue" role="main">
           <section id="cli">
 <h1>CLI<a class="headerlink" href="#cli" title="Link to this heading">#</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">asv-tachyon</span></code> exposes two subcommands:</p>
+<p><code class="docutils literal notranslate"><span class="pre">asv-tachyon</span></code> exposes three subcommands:</p>
 <div class="table-wrapper docutils container">
 <table class="docutils align-default">
 <thead>
@@ -143,14 +143,24 @@ data-aria-dark="Switch to auto color mode">
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">serve</span> <span class="pre">[html_dir]</span></code></p></td>
-<td><p>Serve modern UI over published results</p></td>
+<td><p>Serve modern UI over published
+results</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">install</span> <span class="pre">html_dir</span></code></p></td>
 <td><p>Copy SPA shell into <code class="docutils literal notranslate"><span class="pre">html_dir</span></code></p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">sidecars</span> <span class="pre">--html-dir</span> <span class="pre">html_dir</span></code></p></td>
+<td><p>Emit <code class="docutils literal notranslate"><span class="pre">commits.json</span></code> and
+<code class="docutils literal notranslate"><span class="pre">samples/</span></code> sidecars</p></td>
+</tr>
 </tbody>
 </table>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">sidecars</span></code> reads <code class="docutils literal notranslate"><span class="pre">index.json</span></code> in <code class="docutils literal notranslate"><span class="pre">html_dir</span></code>, resolves commit subjects
+via <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code> (<code class="docutils literal notranslate"><span class="pre">--repo</span></code>, default <code class="docutils literal notranslate"><span class="pre">.</span></code>) into <code class="docutils literal notranslate"><span class="pre">commits.json</span></code>, and lifts
+per-revision sample vectors from ASV result JSONs (<code class="docutils literal notranslate"><span class="pre">--results-dir</span></code>, default
+<code class="docutils literal notranslate"><span class="pre">&lt;html_dir&gt;/../results</span></code> or <code class="docutils literal notranslate"><span class="pre">.asv/results</span></code>) into <code class="docutils literal notranslate"><span class="pre">samples/</span></code>. Pass
+<code class="docutils literal notranslate"><span class="pre">--no-commits</span></code> or <code class="docutils literal notranslate"><span class="pre">--no-samples</span></code> to emit only one sidecar.</p>
 <p>There is no <code class="docutils literal notranslate"><span class="pre">sample</span></code> / <code class="docutils literal notranslate"><span class="pre">replay</span></code> CLI here. Sampling metrics and flamegraph
 artifacts come from <code class="docutils literal notranslate"><span class="pre">asv_bench_tachyon</span></code> / <code class="docutils literal notranslate"><span class="pre">asv_bench_memray</span></code>.</p>
 </section>
@@ -215,7 +225,7 @@ artifacts come from <code class="docutils literal notranslate"><span class="pre"
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=970bb3e6"></script>
+      <script src="../_static/documentation_options.js?v=e922b502"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/shibuya.js?v=50760d75"></script></body>

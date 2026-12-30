@@ -109,6 +109,7 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#graph-json-shape">Graph JSON shape</a></li>
 <li><a class="reference internal" href="#regressions-json"><code class="docutils literal notranslate"><span class="pre">regressions.json</span></code></a></li>
 <li><a class="reference internal" href="#profiles-json-optional-sidecar"><code class="docutils literal notranslate"><span class="pre">profiles.json</span></code> (optional sidecar)</a></li>
+<li><a class="reference internal" href="#commits-json-and-samples-optional-sidecars"><code class="docutils literal notranslate"><span class="pre">commits.json</span></code> and <code class="docutils literal notranslate"><span class="pre">samples/</span></code> (optional sidecars)</a></li>
 <li><a class="reference internal" href="#adapter-checklist-pytest-benchmark-etc">Adapter checklist (pytest-benchmark, etc.)</a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
@@ -155,10 +156,13 @@ result format.</p>
 </span><span data-line="5">  <span class="n">regressions</span><span class="o">.</span><span class="n">json</span>    <span class="c1"># optional - regression feed</span>
 </span><span data-line="6">  <span class="n">regressions</span><span class="o">.</span><span class="n">xml</span>     <span class="c1"># optional - Atom feed (stock ASV; ignored by UI)</span>
 </span><span data-line="7">  <span class="n">info</span><span class="o">.</span><span class="n">json</span>           <span class="c1"># optional - publish metadata</span>
-</span><span data-line="8">  <span class="n">profiles</span><span class="o">.</span><span class="n">json</span>       <span class="c1"># optional - Explore "Open profile" links</span>
-</span><span data-line="9">  <span class="n">profiles</span><span class="o">/</span>           <span class="c1"># optional - static HTML artifacts referenced above</span>
-</span><span data-line="10">    <span class="n">tachyon</span><span class="o">/</span>          <span class="c1"># from asv_bench_tachyon</span>
-</span><span data-line="11">    <span class="n">memray</span><span class="o">/</span>           <span class="c1"># from asv_bench_memray</span>
+</span><span data-line="8">  <span class="n">commits</span><span class="o">.</span><span class="n">json</span>        <span class="c1"># optional - revision/hash -&gt; commit subject for tooltips</span>
+</span><span data-line="9">  <span class="n">samples</span><span class="o">/</span>            <span class="c1"># optional - per-revision sample vectors mirroring graphs/</span>
+</span><span data-line="10">    <span class="o">&lt;</span><span class="n">param</span><span class="o">-</span><span class="n">key</span><span class="o">&gt;-&lt;</span><span class="n">value</span><span class="o">&gt;/.../&lt;</span><span class="n">benchmark</span><span class="o">&gt;.</span><span class="n">json</span>
+</span><span data-line="11">  <span class="n">profiles</span><span class="o">.</span><span class="n">json</span>       <span class="c1"># optional - Explore "Open profile" links</span>
+</span><span data-line="12">  <span class="n">profiles</span><span class="o">/</span>           <span class="c1"># optional - static HTML artifacts referenced above</span>
+</span><span data-line="13">    <span class="n">tachyon</span><span class="o">/</span>          <span class="c1"># from asv_bench_tachyon</span>
+</span><span data-line="14">    <span class="n">memray</span><span class="o">/</span>           <span class="c1"># from asv_bench_memray</span>
 </span></pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">serve</span> <span class="pre">html_dir</span></code> overlays the SPA shell (<code class="docutils literal notranslate"><span class="pre">index.html</span></code> +
@@ -379,6 +383,31 @@ selected benchmark (prefer <code class="docutils literal notranslate"><span clas
 plugins <strong>merge</strong> into the same <code class="docutils literal notranslate"><span class="pre">profiles.json</span></code> (last publish wins on
 duplicate keys).</p>
 </section>
+<section id="commits-json-and-samples-optional-sidecars">
+<h2><code class="docutils literal notranslate"><span class="pre">commits.json</span></code> and <code class="docutils literal notranslate"><span class="pre">samples/</span></code> (optional sidecars)<a class="headerlink" href="#commits-json-and-samples-optional-sidecars" title="Link to this heading">#</a></h2>
+<p>Run <code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">sidecars</span> <span class="pre">--html-dir</span> <span class="pre">.asv/html</span></code> after <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">publish</span></code> to
+emit both sidecars without changing the stock ASV graph files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">commits.json</span></code> maps each revision and commit hash from <code class="docutils literal notranslate"><span class="pre">index.json</span></code> to
+its Git subject line for Explore chart tooltips:</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2">  <span class="s2">"by_revision"</span><span class="p">:</span> <span class="p">{</span> <span class="s2">"1"</span><span class="p">:</span> <span class="s2">"feat: initial benchmark suite"</span> <span class="p">},</span>
+</span><span data-line="3">  <span class="s2">"by_hash"</span><span class="p">:</span> <span class="p">{</span> <span class="s2">"abc12345"</span><span class="p">:</span> <span class="s2">"feat: initial benchmark suite"</span> <span class="p">}</span>
+</span><span data-line="4"><span class="p">}</span>
+</span></pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">samples/&lt;same</span> <span class="pre">path</span> <span class="pre">as</span> <span class="pre">graphs&gt;</span></code> stores per-revision sample vectors lifted
+from <code class="docutils literal notranslate"><span class="pre">.asv/results/*.json</span></code> for the Explore distribution panel:</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2">  <span class="s2">"1"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.011</span><span class="p">,</span> <span class="mf">0.012</span><span class="p">,</span> <span class="mf">0.013</span><span class="p">],</span>
+</span><span data-line="3">  <span class="s2">"2"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.008</span><span class="p">,</span> <span class="mf">0.009</span><span class="p">,</span> <span class="mf">0.010</span><span class="p">]</span>
+</span><span data-line="4"><span class="p">}</span>
+</span></pre></div>
+</div>
+</section>
 <section id="adapter-checklist-pytest-benchmark-etc">
 <h2>Adapter checklist (pytest-benchmark, etc.)<a class="headerlink" href="#adapter-checklist-pytest-benchmark-etc" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
@@ -457,7 +486,7 @@ points.</p></li>
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=970bb3e6"></script>
+      <script src="_static/documentation_options.js?v=e922b502"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/shibuya.js?v=50760d75"></script></body>
