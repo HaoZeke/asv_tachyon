@@ -27,11 +27,12 @@ export function SummaryGrid({ benches, state, onOpen }: Props) {
   const [rows, setRows] = useState<
     { name: string; unit: string; combos: { index: number; label: string; value: number | null }[] }[]
   >([]);
-  const [loading, setLoading] = useState(true);
+  const reqKey = JSON.stringify([multiNames, state]);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const loading = loadedKey !== reqKey;
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     const list = benches.filter((b) => (b.params || []).length > 0);
     (async () => {
       const out: typeof rows = [];
@@ -59,7 +60,7 @@ export function SummaryGrid({ benches, state, onOpen }: Props) {
       out.sort((a, b) => a.name.localeCompare(b.name));
       if (!cancelled) {
         setRows(out);
-        setLoading(false);
+        setLoadedKey(reqKey);
       }
     })();
     return () => {
@@ -67,7 +68,7 @@ export function SummaryGrid({ benches, state, onOpen }: Props) {
     };
     // multiNames encodes the filtered bench set
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [multiNames, state]);
+  }, [multiNames, state, reqKey]);
 
   if (!multi.length) {
     return (

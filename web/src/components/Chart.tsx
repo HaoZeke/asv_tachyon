@@ -279,7 +279,6 @@ export function Chart({
   hi,
   tags = [],
   tagMode = "auto",
-  tagLabelMinPx: _tagLabelMinPx = 52,
   formatRev,
   commitMessage,
   showCommitUrl,
@@ -306,7 +305,7 @@ export function Chart({
     const fill = cssVar("--chart-fill", "rgba(45,212,191,0.12)");
     const bandColor = "rgba(45, 212, 191, 0.14)";
 
-    let plotSeries: uPlot.Series[] = [{}];
+    let plotSeries: uPlot.Series[];
     let data: uPlot.AlignedData;
     const plugins: uPlot.Plugin[] = [];
 

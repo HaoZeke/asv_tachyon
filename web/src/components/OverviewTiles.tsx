@@ -27,14 +27,14 @@ export function OverviewTiles({
   sparkBands?: Record<string, { lo?: number | null; hi?: number | null }>;
   onOpen: (name: string) => void;
 }) {
-  const [visibleCount, setVisibleCount] = useState(BATCH);
+  const [visibleState, setVisibleState] = useState<{ benches: BenchmarkInfo[]; count: number }>({
+    benches,
+    count: BATCH,
+  });
+  const visibleCount = visibleState.benches === benches ? visibleState.count : BATCH;
   const [inView, setInView] = useState<Record<string, boolean>>({});
   const sentinel = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<Map<string, HTMLDivElement>>(new Map());
-
-  useEffect(() => {
-    setVisibleCount(BATCH);
-  }, [benches]);
 
   // progressive load more when sentinel visible
   useEffect(() => {
@@ -43,14 +43,17 @@ export function OverviewTiles({
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setVisibleCount((n) => Math.min(benches.length, n + BATCH));
+          setVisibleState((prev) => ({
+            benches,
+            count: Math.min(benches.length, (prev.benches === benches ? prev.count : BATCH) + BATCH),
+          }));
         }
       },
       { rootMargin: "200px" },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [benches.length]);
+  }, [benches]);
 
   // per-tile visibility for spark render
   useEffect(() => {

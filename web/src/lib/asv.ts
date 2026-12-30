@@ -172,7 +172,14 @@ export type PairRow = {
 };
 
 export function sanitizeFilename(name: string): string {
-  return name.replace(/[<>:"/\\|?*\x00-\x1f]/g, "_");
+  let out = "";
+  for (let i = 0; i < name.length; i++) {
+    const ch = name[i];
+    const code = name.charCodeAt(i);
+    if (code <= 0x1f || '<>:"/\\|?*'.includes(ch)) out += "_";
+    else out += ch;
+  }
+  return out;
 }
 
 export function graphToPath(

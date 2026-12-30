@@ -138,13 +138,12 @@ export function InventoryView({
     return fileB?.inv ?? null;
   }, [mode, index, stateB, fileB]);
 
-  const kinds: ComponentKind[] | null =
-    kindFilter === "all" ? null : ["library", "runtime"];
-
   const changes: ComponentChange[] = useMemo(() => {
     if (!baseline || !contender) return [];
+    const kinds: ComponentKind[] | null =
+      kindFilter === "all" ? null : ["library", "runtime"];
     return classifyInventoryDiff(baseline, contender, kinds);
-  }, [baseline, contender, kinds]);
+  }, [baseline, contender, kindFilter]);
 
   const summary = useMemo(() => summarizeChanges(changes), [changes]);
   const rows = onlyChanged

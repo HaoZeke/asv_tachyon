@@ -160,7 +160,7 @@ export default function App() {
   const [paramSel, setParamSel] = useState<number[] | null>(null);
   const [sparks, setSparks] = useState<Record<string, number[]>>({});
   const [sparkBands, setSparkBands] = useState<Record<string, { lo?: number | null; hi?: number | null }>>({});
-  const [loadingGraph, setLoadingGraph] = useState(false);
+  const [loadedGraphKey, setLoadedGraphKey] = useState<string | null>(null);
   const [pairMode, setPairMode] = useState<"env" | "revision">("env");
   const [stateA, setStateA] = useState<Record<string, string>>({});
   const [stateB, setStateB] = useState<Record<string, string>>({});
@@ -174,7 +174,7 @@ export default function App() {
   const [pairValsA, setPairValsA] = useState<Record<string, number | null>>({});
   const [pairValsB, setPairValsB] = useState<Record<string, number | null>>({});
   const [multiEnvVals, setMultiEnvVals] = useState<Record<string, number | null>[]>([]);
-  const [pairLoading, setPairLoading] = useState(false);
+  const [loadedPairKey, setLoadedPairKey] = useState<string | null>(null);
   const [regressions, setRegressions] = useState<RegressionEntry[]>([]);
   const [regMissing, setRegMissing] = useState(false);
   const [hashReady, setHashReady] = useState(false);
@@ -389,15 +389,19 @@ export default function App() {
   }, [index, state]);
 
   // Explore graph
+  const graphReqKey =
+    index && selected ? JSON.stringify([selected, state, paramSel]) : null;
+  const loadingGraph = graphReqKey !== null && loadedGraphKey !== graphReqKey;
   useEffect(() => {
-    if (!index || !selected) return;
-    setLoadingGraph(true);
+    if (!index || !selected || !graphReqKey) return;
+    let cancelled = false;
     const bench = index.benchmarks[selected];
     const combos = paramCombos(bench);
     const hasParams = (bench.params || []).length > 0;
     const path = graphToPath(selected, state);
     loadGraph(path)
       .then(async (pts) => {
+        if (cancelled) return;
         const r = richSeries(pts);
         setRich(r);
         // samples: from last rev extended point, or sibling samples file
@@ -408,6 +412,7 @@ export default function App() {
         }
         if (!sm.length) {
           const sibling = await loadSiblingSamples(path);
+          if (cancelled) return;
           if (sibling && r.x.length) {
             const lastRev = r.x[r.x.length - 1];
             sm = sibling[String(lastRev)] || sibling[lastRev] || [];
@@ -447,18 +452,23 @@ export default function App() {
         }
       })
       .catch(() => {
+        if (cancelled) return;
         setSeries({ x: [], y: [] });
         setMultiSeries({ x: [], series: [] });
         setRich(null);
         setSamples([]);
       })
-      .finally(() => setLoadingGraph(false));
-  }, [index, selected, state, paramSel]);
+      .finally(() => {
+        if (!cancelled) setLoadedGraphKey(graphReqKey);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [index, selected, state, paramSel, graphReqKey]);
 
   // Multi-machine overlay for Explore
   useEffect(() => {
     if (!index || !selected || machineOverlay.length < 2) {
-      setMachineSeries(null);
       return;
     }
     let cancelled = false;
@@ -496,10 +506,14 @@ export default function App() {
   }, [index, selected, state, machineOverlay]);
 
   // Compare values
+  const pairReqKey =
+    index && view === "compare"
+      ? JSON.stringify([pairMode, state, revA, revB, envSel, envColumns.length])
+      : null;
+  const pairLoading = pairReqKey !== null && loadedPairKey !== pairReqKey;
   useEffect(() => {
-    if (!index || view !== "compare") return;
+    if (!index || view !== "compare" || !pairReqKey) return;
     let cancelled = false;
-    setPairLoading(true);
     (async () => {
       const names = Object.keys(index.benchmarks);
       if (pairMode === "revision") {
@@ -521,7 +535,7 @@ export default function App() {
           setPairValsA(a);
           setPairValsB(b);
           setMultiEnvVals([]);
-          setPairLoading(false);
+          setLoadedPairKey(pairReqKey);
         }
         return;
       }
@@ -555,13 +569,13 @@ export default function App() {
         else setPairValsB({});
         if (cols[0]) setStateA(cols[0].state);
         if (cols[1]) setStateB(cols[1].state);
-        setPairLoading(false);
+        setLoadedPairKey(pairReqKey);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [index, view, pairMode, state, revA, revB, envSel, envColumns]);
+  }, [index, view, pairMode, state, revA, revB, envSel, envColumns, pairReqKey]);
 
   const openBench = useCallback((name: string, paramIdx?: number) => {
     setSelected(name);
@@ -673,17 +687,20 @@ export default function App() {
   const lastRev = series.x.length ? series.x[series.x.length - 1] : null;
   const prof = selected && lastRev != null ? profilePath(profiles, selected, lastRev) : selected ? profilePath(profiles, selected) : null;
 
-  const chartX = machineSeries && machineSeries.series.length > 1 ? machineSeries.x : multiSeries.x;
+  const activeMachineSeries =
+    machineOverlay.length >= 2 && machineSeries && machineSeries.series.length > 1
+      ? machineSeries
+      : null;
+  const chartX = activeMachineSeries ? activeMachineSeries.x : multiSeries.x;
   const bandOk =
     !!rich &&
     rich.lo.length === chartX.length &&
     rich.hi.length === chartX.length &&
-    !(machineSeries && machineSeries.series.length > 1);
+    !activeMachineSeries;
 
-  const chartSeries =
-    machineSeries && machineSeries.series.length > 1
-      ? machineSeries.series.map((s) => ({ label: s.label, y: s.y, color: s.color }))
-      : multiSeries.series.map((s) => ({
+  const chartSeries = activeMachineSeries
+    ? activeMachineSeries.series.map((s) => ({ label: s.label, y: s.y, color: s.color }))
+    : multiSeries.series.map((s) => ({
           label: s.label,
           y: s.y,
           color: s.color,
