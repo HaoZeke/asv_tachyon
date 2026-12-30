@@ -29,11 +29,12 @@ export function HeatmapView({ index, benches, state, lastN = 12, onOpen }: Props
   }, [index, lastN]);
 
   const [matrix, setMatrix] = useState<Record<string, Record<number, number | null>>>({});
-  const [loading, setLoading] = useState(true);
+  const reqKey = JSON.stringify([benches.map((b) => b.name), state, revs]);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const loading = loadedKey !== reqKey;
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     (async () => {
       const next: Record<string, Record<number, number | null>> = {};
       await Promise.all(
@@ -51,13 +52,13 @@ export function HeatmapView({ index, benches, state, lastN = 12, onOpen }: Props
       );
       if (!cancelled) {
         setMatrix(next);
-        setLoading(false);
+        setLoadedKey(reqKey);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [benches, state, revs]);
+  }, [benches, state, revs, reqKey]);
 
 
   if (!benches.length) return <EmptyState kind="no-benches" />;
