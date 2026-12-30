@@ -60,7 +60,8 @@ jobs:
       - name: Test
         working-directory: web
         run: bun run test
-      - name: Build and verify static bundle freshness
-        run: |
-          bun --cwd web run build
-          diff -ru web/dist src/asv_tachyon/static
+      - name: Build
+        working-directory: web
+        run: bun run build
+      - name: Verify static bundle freshness
+        run: diff -ru web/dist src/asv_tachyon/static
