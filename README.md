@@ -21,7 +21,7 @@ result format, no second benchmark type.
 | Tool | Job |
 |------|-----|
 | **asv** | run benchmarks, write results, `asv publish` |
-| **asv-tachyon** | modern UI over that published tree (`serve` / `install`) |
+| **asv-tachyon** | modern UI and sidecar generator over that published tree (`serve` / `install` / `sidecars`) |
 | **asv-spyglass** | CLI compare + SBOM-style `env-diff` on result files |
 | **asv-perch** | PR comment tables (CI) |
 | **[asv_bench_tachyon](https://github.com/HaoZeke/asv_bench_tachyon)** | `sample_*` sampling metrics + Tachyon flamegraph HTML → `profiles.json` |
@@ -52,6 +52,7 @@ Or replace the legacy `index.html` in place (keeps all graph JSON):
 ```bash
 asv publish
 asv-tachyon install .asv/html
+asv-tachyon sidecars --html-dir .asv/html
 asv-tachyon serve .asv/html
 ```
 
@@ -84,7 +85,8 @@ asv-tachyon serve .asv/html --open
 | `profiles.json` | `{ "paths": { "<bench>@<rev>": "profiles/…/x.html" } }` |
 | `profiles/tachyon/` | HTML from asv_bench_tachyon |
 | `profiles/memray/` | HTML from asv_bench_memray |
-| `commits.json` | commit subjects for chart tooltips |
+| `commits.json` | commit subjects for chart tooltips (`asv-tachyon sidecars`) |
+| `samples/` | `{ "<rev>": [sample, ...] }` mirroring `graphs/` (`asv-tachyon sidecars`) |
 | Extended graph points | `[rev, { "v", "lo"?, "hi"?, "samples"? }]` |
 
 ## What you get

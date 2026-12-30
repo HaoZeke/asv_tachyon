@@ -20,6 +20,9 @@ Layout
      regressions.json    # optional - regression feed
      regressions.xml     # optional - Atom feed (stock ASV; ignored by UI)
      info.json           # optional - publish metadata
+     commits.json        # optional - revision/hash -> commit subject for tooltips
+     samples/            # optional - per-revision sample vectors mirroring graphs/
+       <param-key>-<value>/.../<benchmark>.json
      profiles.json       # optional - Explore "Open profile" links
      profiles/           # optional - static HTML artifacts referenced above
        tachyon/          # from asv_bench_tachyon
@@ -237,6 +240,32 @@ Shape:
 Paths are relative to ``html_dir`` and must be fetchable as static files. Both
 plugins **merge** into the same ``profiles.json`` (last publish wins on
 duplicate keys).
+
+``commits.json`` and ``samples/`` (optional sidecars)
+=====================================================
+
+Run ``asv-tachyon sidecars --html-dir .asv/html`` after ``asv publish`` to
+emit both sidecars without changing the stock ASV graph files:
+
+- ``commits.json`` maps each revision and commit hash from ``index.json`` to
+  its Git subject line for Explore chart tooltips:
+
+::
+
+   {
+     "by_revision": { "1": "feat: initial benchmark suite" },
+     "by_hash": { "abc12345": "feat: initial benchmark suite" }
+   }
+
+- ``samples/<same path as graphs>`` stores per-revision sample vectors lifted
+  from ``.asv/results/*.json`` for the Explore distribution panel:
+
+::
+
+   {
+     "1": [0.011, 0.012, 0.013],
+     "2": [0.008, 0.009, 0.010]
+   }
 
 Adapter checklist (pytest-benchmark, etc.)
 ==========================================
