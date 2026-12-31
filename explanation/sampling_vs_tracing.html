@@ -23,8 +23,8 @@
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://haozeke.github.io/asv_tachyon/explanation/sampling_vs_tracing.html"/>
   <meta property="og:title" content="Sampling metrics vs the results UI"/><meta property="og:image" content="https://haozeke.github.io/asv_tachyon/_static/preview.png"/>
-    <meta name="description" content="asv-tachyon is the results UI. asvbench_tachyon is the sample_* metric plugin (Python 3.15 profiling.sampling). asvbench_memray is the ray_* peak-memory plugin."/>
-    <meta property="og:description" content="asv-tachyon is the results UI. asvbench_tachyon is the sample_* metric plugin (Python 3.15 profiling.sampling). asvbench_memray is the ray_* peak-memory plugin."/><meta name="twitter:card" content="summary_large_image"/>
+    <meta name="description" content="asv-tachyon is the results UI. The sample_* metric plugin (Python 3.15 profiling.sampling) lives in asvbench_tachyon, and peak-memory ray_* metrics live in..."/>
+    <meta property="og:description" content="asv-tachyon is the results UI. The sample_* metric plugin (Python 3.15 profiling.sampling) lives in asvbench_tachyon, and peak-memory ray_* metrics live in..."/><meta name="twitter:card" content="summary_large_image"/>
   <!-- Antics analytics -->
 <script defer src="https://antics-api.turtletech.us/antics.js" data-token="6e60d963462f40738de59a05a7af1eaa" data-errors="true"></script>
 <script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script>
@@ -133,9 +133,9 @@ data-aria-dark="Switch to auto color mode">
   <article class="yue" role="main">
           <section id="sampling-metrics-vs-the-results-ui">
 <h1>Sampling metrics vs the results UI<a class="headerlink" href="#sampling-metrics-vs-the-results-ui" title="Link to this heading">#</a></h1>
-<p><strong>asv-tachyon</strong> is the results UI. <strong>asvbench_tachyon</strong> is the
-<code class="docutils literal notranslate"><span class="pre">sample_*</span></code> metric plugin (Python 3.15 <code class="docutils literal notranslate"><span class="pre">profiling.sampling</span></code>).
-<strong>asvbench_memray</strong> is the <code class="docutils literal notranslate"><span class="pre">ray_*</span></code> peak-memory plugin.</p>
+<p><strong>asv-tachyon</strong> is the results UI. The <code class="docutils literal notranslate"><span class="pre">sample_*</span></code> metric plugin (Python 3.15
+<code class="docutils literal notranslate"><span class="pre">profiling.sampling</span></code>) lives in <strong>asvbench_tachyon</strong>, and peak-memory
+<code class="docutils literal notranslate"><span class="pre">ray_*</span></code> metrics live in <strong>asvbench_memray</strong>.</p>
 <p>Both metric plugins can write HTML under <code class="docutils literal notranslate"><span class="pre">.asv/profiles/&lt;kind&gt;/</span></code> and publish
 into <code class="docutils literal notranslate"><span class="pre">profiles.json</span></code> so Explore can open them. The UI never runs a sampler.</p>
 </section>
@@ -200,7 +200,7 @@ into <code class="docutils literal notranslate"><span class="pre">profiles.json<
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=e922b502"></script>
+      <script src="../_static/documentation_options.js?v=2073d6d5"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/shibuya.js?v=50760d75"></script></body>

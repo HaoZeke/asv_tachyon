@@ -108,8 +108,8 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#graph-path-convention">Graph path convention</a></li>
 <li><a class="reference internal" href="#graph-json-shape">Graph JSON shape</a></li>
 <li><a class="reference internal" href="#regressions-json"><code class="docutils literal notranslate"><span class="pre">regressions.json</span></code></a></li>
-<li><a class="reference internal" href="#profiles-json-optional-sidecar"><code class="docutils literal notranslate"><span class="pre">profiles.json</span></code> (optional sidecar)</a></li>
-<li><a class="reference internal" href="#commits-json-and-samples-optional-sidecars"><code class="docutils literal notranslate"><span class="pre">commits.json</span></code> and <code class="docutils literal notranslate"><span class="pre">samples/</span></code> (optional sidecars)</a></li>
+<li><a class="reference internal" href="#optional-profiles-json-sidecar">Optional <code class="docutils literal notranslate"><span class="pre">profiles.json</span></code> sidecar</a></li>
+<li><a class="reference internal" href="#optional-commits-json-and-samples-sidecars">Optional <code class="docutils literal notranslate"><span class="pre">commits.json</span></code> and <code class="docutils literal notranslate"><span class="pre">samples/</span></code> sidecars</a></li>
 <li><a class="reference internal" href="#adapter-checklist-pytest-benchmark-etc">Adapter checklist (pytest-benchmark, etc.)</a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
@@ -165,9 +165,9 @@ result format.</p>
 </span><span data-line="14">    <span class="n">memray</span><span class="o">/</span>           <span class="c1"># from asv_bench_memray</span>
 </span></pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">serve</span> <span class="pre">html_dir</span></code> overlays the SPA shell (<code class="docutils literal notranslate"><span class="pre">index.html</span></code> +
-<code class="docutils literal notranslate"><span class="pre">assets/</span></code>) while every <code class="docutils literal notranslate"><span class="pre">*.json</span></code> / <code class="docutils literal notranslate"><span class="pre">graphs/**</span></code> path is still read from
-<code class="docutils literal notranslate"><span class="pre">html_dir</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">serve</span> <span class="pre">html_dir</span></code> overlays the single-page application (SPA)
+shell (<code class="docutils literal notranslate"><span class="pre">index.html</span></code> + <code class="docutils literal notranslate"><span class="pre">assets/</span></code>) while every <code class="docutils literal notranslate"><span class="pre">*.json</span></code> / <code class="docutils literal notranslate"><span class="pre">graphs/**</span></code>
+path is still read from <code class="docutils literal notranslate"><span class="pre">html_dir</span></code>.</p>
 </section>
 <section id="index-json">
 <h2><code class="docutils literal notranslate"><span class="pre">index.json</span></code><a class="headerlink" href="#index-json" title="Link to this heading">#</a></h2>
@@ -199,10 +199,10 @@ result format.</p>
 <td><p>Map <code class="docutils literal notranslate"><span class="pre">&quot;revision&quot;</span></code> -&gt; epoch <strong>milliseconds</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">params</span></code></p></td>
-<td><p>Matrix axes: <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">axis:</span> <span class="pre">[value,</span> <span class="pre">...]</span> <span class="pre">}</span></code></p></td>
+<td><p>Matrix dimensions: <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">dim:</span> <span class="pre">[value,</span> <span class="pre">...]</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">graph_param_list</span></code></p></td>
-<td><p>Concrete env states (cartesian subset actually published)</p></td>
+<td><p>Published env states (cartesian subset actually emitted)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">machines</span></code></p></td>
 <td><p>Machine facts keyed by machine name</p></td>
@@ -218,12 +218,13 @@ result format.</p>
 </div>
 <p>Benchmark metadata (<code class="docutils literal notranslate"><span class="pre">benchmarks[name]</span></code>):</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> — full name (same as key)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code> — <code class="docutils literal notranslate"><span class="pre">time</span></code> / <code class="docutils literal notranslate"><span class="pre">memory</span></code> / <code class="docutils literal notranslate"><span class="pre">peakmemory</span></code> / <code class="docutils literal notranslate"><span class="pre">track</span></code> / …</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">unit</span></code> — <code class="docutils literal notranslate"><span class="pre">seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">bytes</span></code>, or a free-form unit</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">params</span></code> — list of parameter axes; each axis is a list of string values</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">param_names</span></code> — parallel list of axis names</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">code</span></code> — optional source snippet shown in Explore</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: full name (same as key)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code>: <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">memory</span></code>, <code class="docutils literal notranslate"><span class="pre">peakmemory</span></code>, <code class="docutils literal notranslate"><span class="pre">track</span></code>, or a custom
+metric type</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unit</span></code>: <code class="docutils literal notranslate"><span class="pre">seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">bytes</span></code>, or a free-form unit</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">params</span></code>: list of parameter dimensions; each dimension lists string values</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">param_names</span></code>: parallel list of parameter names</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">code</span></code>: optional source snippet shown in Explore</p></li>
 </ul>
 <p>Example (truncated):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
@@ -288,18 +289,19 @@ result format.</p>
 <h2>Graph JSON shape<a class="headerlink" href="#graph-json-shape" title="Link to this heading">#</a></h2>
 <p>A graph file is a <strong>JSON array</strong> of <code class="docutils literal notranslate"><span class="pre">[revision,</span> <span class="pre">value]</span></code> points:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">revision</span></code> — integer key present in <code class="docutils literal notranslate"><span class="pre">revision_to_hash</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code> — one of:</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">revision</span></code>: integer key present in <code class="docutils literal notranslate"><span class="pre">revision_to_hash</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code>: one of:</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">null</span></code> — missing / failed</p></li>
-<li><p>number — scalar result (no benchmark params, or a single series)</p></li>
-<li><p>array of numbers/null — one entry <strong>per flat param combination</strong></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">null</span></code>: missing / failed</p></li>
+<li><p>number: scalar result (no benchmark params, or a single series)</p></li>
+<li><p>array of numbers/null: one entry <strong>per flat param combination</strong></p></li>
 </ul>
 </li>
 </ul>
 <p>With one parameter <code class="docutils literal notranslate"><span class="pre">n</span></code> and three values (10, 100 and 1000), a series has
 three positions. Position 0 corresponds to 10, position 1 to 100 and position
-2 to 1000. For multiple axes, the last axis varies fastest.</p>
+2 to 1000. For multiple parameter dimensions, the last dimension varies
+fastest.</p>
 <p>Example scalar series:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.2e-5</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.21e-5</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="n">null</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mf">1.19e-5</span><span class="p">]]</span>
 </span></pre></div>
@@ -351,14 +353,14 @@ and param index applied.</p>
 </span></pre></div>
 </div>
 </section>
-<section id="profiles-json-optional-sidecar">
-<h2><code class="docutils literal notranslate"><span class="pre">profiles.json</span></code> (optional sidecar)<a class="headerlink" href="#profiles-json-optional-sidecar" title="Link to this heading">#</a></h2>
+<section id="optional-profiles-json-sidecar">
+<h2>Optional <code class="docutils literal notranslate"><span class="pre">profiles.json</span></code> sidecar<a class="headerlink" href="#optional-profiles-json-sidecar" title="Link to this heading">#</a></h2>
 <p>asv-tachyon Explore shows an <strong>Open profile</strong> link when a key matches the
 selected benchmark (prefer <code class="docutils literal notranslate"><span class="pre">bench&#64;rev</span></code>, fall back to bare <code class="docutils literal notranslate"><span class="pre">bench</span></code>).</p>
 <p>Producers are the <strong>metric plugins</strong>, not this UI package:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">asv_bench_tachyon</span></code> — <code class="docutils literal notranslate"><span class="pre">sample_*</span></code> metrics + Tachyon flamegraph HTML</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">asv_bench_memray</span></code> — <code class="docutils literal notranslate"><span class="pre">ray_*</span></code> peak memory + memray HTML</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">asv_bench_tachyon</span></code>: <code class="docutils literal notranslate"><span class="pre">sample_*</span></code> metrics and Tachyon flamegraph HTML</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">asv_bench_memray</span></code>: <code class="docutils literal notranslate"><span class="pre">ray_*</span></code> peak memory and memray HTML</p></li>
 </ul>
 <p>Typical flow:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">ASV_BENCH_TACHYON_PROFILE</span><span class="o">=</span><span class="mi">1</span> <span class="n">asv</span> <span class="n">run</span> <span class="o">--</span><span class="n">bench</span> <span class="n">sample_</span>
@@ -383,8 +385,8 @@ selected benchmark (prefer <code class="docutils literal notranslate"><span clas
 plugins <strong>merge</strong> into the same <code class="docutils literal notranslate"><span class="pre">profiles.json</span></code> (last publish wins on
 duplicate keys).</p>
 </section>
-<section id="commits-json-and-samples-optional-sidecars">
-<h2><code class="docutils literal notranslate"><span class="pre">commits.json</span></code> and <code class="docutils literal notranslate"><span class="pre">samples/</span></code> (optional sidecars)<a class="headerlink" href="#commits-json-and-samples-optional-sidecars" title="Link to this heading">#</a></h2>
+<section id="optional-commits-json-and-samples-sidecars">
+<h2>Optional <code class="docutils literal notranslate"><span class="pre">commits.json</span></code> and <code class="docutils literal notranslate"><span class="pre">samples/</span></code> sidecars<a class="headerlink" href="#optional-commits-json-and-samples-sidecars" title="Link to this heading">#</a></h2>
 <p>Run <code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">sidecars</span> <span class="pre">--html-dir</span> <span class="pre">.asv/html</span></code> after <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">publish</span></code> to
 emit both sidecars without changing the stock ASV graph files:</p>
 <ul class="simple">
@@ -420,9 +422,9 @@ points.</p></li>
 <li><p>Prefer string param values (ASV stores them as strings in
 <code class="docutils literal notranslate"><span class="pre">benchmarks[name].params</span></code>).</p></li>
 <li><p>Optionally emit <code class="docutils literal notranslate"><span class="pre">regressions.json</span></code> in the 7-tuple form above.</p></li>
-<li><p>Point <code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">serve</span></code> at the directory — no further conversion.</p></li>
+<li><p>Point <code class="docutils literal notranslate"><span class="pre">asv-tachyon</span> <span class="pre">serve</span></code> at the directory with no further conversion.</p></li>
 </ol>
-<p>The repository ships <code class="docutils literal notranslate"><span class="pre">fixtures/sample_site/</span></code> as a minimal valid tree.</p>
+<p>The repository includes <code class="docutils literal notranslate"><span class="pre">fixtures/sample_site/</span></code> as a minimal valid tree.</p>
 </section>
 </section>
 
@@ -486,7 +488,7 @@ points.</p></li>
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=e922b502"></script>
+      <script src="_static/documentation_options.js?v=2073d6d5"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/shibuya.js?v=50760d75"></script></body>
