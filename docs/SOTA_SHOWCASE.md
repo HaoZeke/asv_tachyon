@@ -1,11 +1,11 @@
-# SOTA visuals showcase checklist (asv-numpy)
+# Visual verification checklist for asv-numpy
 
 Use after landing visual features. Target: https://haozeke.github.io/asv-numpy/
 
 ## Static contract
 
 - [ ] `asv-tachyon install` over publish tree; `.nojekyll` present
-- [ ] No CDN fonts (view-source / network tab offline)
+- [ ] No content delivery network (CDN) fonts (view-source / network tab offline)
 - [ ] Relative assets under `/asv-numpy/` project Pages path
 
 ## Explore
@@ -19,15 +19,15 @@ Use after landing visual features. Target: https://haozeke.github.io/asv-numpy/
 - [x] Profile link when `profiles.json` matches
 - [ ] Copy deep link restores view + bench + filters
 
-## Overview / Heatmap / Grid / Multiples
+## Overview, heatmap, grid, and multiples
 
 - [ ] Filter chips (type, only-regressed) update counts
-- [ ] Progressive load does not freeze on 300+ benches
+- [ ] Progressive load stays responsive on 300+ benches
 - [ ] Heatmap opens Explore on cell/row click
 - [ ] Summary grid for multi-param benches
 - [ ] Multiples wall selects N benches
 
-## Regressions / Inventory / Compare
+## Regressions, inventory, and compare
 
 - [ ] Mute list persists (localStorage); published `regressions-ignore.json` merges
 - [ ] Inventory env-diff still works

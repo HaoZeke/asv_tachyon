@@ -28,39 +28,40 @@ Layout
        tachyon/          # from asv_bench_tachyon
        memray/           # from asv_bench_memray
 
-``asv-tachyon serve html_dir`` overlays the SPA shell (``index.html`` +
-``assets/``) while every ``*.json`` / ``graphs/**`` path is still read from
-``html_dir``.
+``asv-tachyon serve html_dir`` overlays the single-page application (SPA)
+shell (``index.html`` + ``assets/``) while every ``*.json`` / ``graphs/**``
+path is still read from ``html_dir``.
 
 ``index.json``
 ==============
 
 Top-level keys the UI reads:
 
-==================== =========================================================
+==================== ========================================================
 Key                  Role
-==================== =========================================================
+==================== ========================================================
 ``project``          Display name
 ``project_url``      Optional project link
 ``show_commit_url``  Optional commit URL prefix (hash is appended)
 ``hash_length``      Short-hash width (default 8)
 ``revision_to_hash`` Map ``"revision"`` -> full commit hash
 ``revision_to_date`` Map ``"revision"`` -> epoch **milliseconds**
-``params``           Matrix axes: ``{ axis: [value, ...] }``
-``graph_param_list`` Concrete env states (cartesian subset actually published)
+``params``           Matrix dimensions: ``{ dim: [value, ...] }``
+``graph_param_list`` Published env states (cartesian subset actually emitted)
 ``machines``         Machine facts keyed by machine name
 ``tags``             Optional ``{ tag: revision }``
 ``benchmarks``       Map of benchmark name -> metadata (see below)
-==================== =========================================================
+==================== ========================================================
 
 Benchmark metadata (``benchmarks[name]``):
 
-- ``name`` --- full name (same as key)
-- ``type`` --- ``time`` / ``memory`` / ``peakmemory`` / ``track`` / ...
-- ``unit`` --- ``seconds``, ``bytes``, or a free-form unit
-- ``params`` --- list of parameter axes; each axis is a list of string values
-- ``param_names`` --- parallel list of axis names
-- ``code`` --- optional source snippet shown in Explore
+- ``name``: full name (same as key)
+- ``type``: ``time``, ``memory``, ``peakmemory``, ``track``, or a custom
+  metric type
+- ``unit``: ``seconds``, ``bytes``, or a free-form unit
+- ``params``: list of parameter dimensions; each dimension lists string values
+- ``param_names``: parallel list of parameter names
+- ``code``: optional source snippet shown in Explore
 
 Example (truncated):
 
@@ -131,16 +132,17 @@ Graph JSON shape
 
 A graph file is a **JSON array** of ``[revision, value]`` points:
 
-- ``revision`` --- integer key present in ``revision_to_hash``
-- ``value`` --- one of:
+- ``revision``: integer key present in ``revision_to_hash``
+- ``value``: one of:
 
-  - ``null`` --- missing / failed
-  - number --- scalar result (no benchmark params, or a single series)
-  - array of numbers/null --- one entry **per flat param combination**
+  - ``null``: missing / failed
+  - number: scalar result (no benchmark params, or a single series)
+  - array of numbers/null: one entry **per flat param combination**
 
 With one parameter ``n`` and three values (10, 100 and 1000), a series has
 three positions. Position 0 corresponds to 10, position 1 to 100 and position
-2 to 1000. For multiple axes, the last axis varies fastest.
+2 to 1000. For multiple parameter dimensions, the last dimension varies
+fastest.
 
 Example scalar series:
 
@@ -203,16 +205,16 @@ Example:
      ]
    }
 
-``profiles.json`` (optional sidecar)
-====================================
+Optional ``profiles.json`` sidecar
+==================================
 
 asv-tachyon Explore shows an **Open profile** link when a key matches the
 selected benchmark (prefer ``bench@rev``, fall back to bare ``bench``).
 
 Producers are the **metric plugins**, not this UI package:
 
-- ``asv_bench_tachyon`` --- ``sample_*`` metrics + Tachyon flamegraph HTML
-- ``asv_bench_memray`` --- ``ray_*`` peak memory + memray HTML
+- ``asv_bench_tachyon``: ``sample_*`` metrics and Tachyon flamegraph HTML
+- ``asv_bench_memray``: ``ray_*`` peak memory and memray HTML
 
 Typical flow:
 
@@ -241,8 +243,8 @@ Paths are relative to ``html_dir`` and must be fetchable as static files. Both
 plugins **merge** into the same ``profiles.json`` (last publish wins on
 duplicate keys).
 
-``commits.json`` and ``samples/`` (optional sidecars)
-=====================================================
+Optional ``commits.json`` and ``samples/`` sidecars
+===================================================
 
 Run ``asv-tachyon sidecars --html-dir .asv/html`` after ``asv publish`` to
 emit both sidecars without changing the stock ASV graph files:
@@ -279,6 +281,6 @@ Adapter checklist (pytest-benchmark, etc.)
 #. Prefer string param values (ASV stores them as strings in
    ``benchmarks[name].params``).
 #. Optionally emit ``regressions.json`` in the 7-tuple form above.
-#. Point ``asv-tachyon serve`` at the directory --- no further conversion.
+#. Point ``asv-tachyon serve`` at the directory with no further conversion.
 
-The repository ships ``fixtures/sample_site/`` as a minimal valid tree.
+The repository includes ``fixtures/sample_site/`` as a minimal valid tree.

@@ -20,7 +20,7 @@ when you switch benchmarks. Copy the URL to share the view, benchmark and
 filters.
 
 Each combination of benchmark parameters has its own colour. Use the parameter
-controls to hide a series. The other colours stay fixed.
+controls to toggle a series off. The other colours stay fixed.
 
 Compare two results
 ===================

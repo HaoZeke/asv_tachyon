@@ -1,4 +1,4 @@
-# asv-studio.yml — template CI for an ASV project that publishes results
+# asv-studio.yml: template CI for an ASV project that publishes results
 # with asv-tachyon (static GH Pages) and optional PR compare comments.
 #
 # Copy into your repo as .github/workflows/asv-studio.yml and adjust:
@@ -122,7 +122,7 @@ jobs:
 
       - name: Spyglass env-diff (if result JSONs exist)
         run: |
-          # asv-spyglass env-diff on two result files — SBOM-style lock diff
+          # asv-spyglass env-diff on two result files: SBOM-style lock diff
           # Adjust paths to your .asv/results layout
           set +e
           asv-spyglass env-diff --help >/dev/null 2>&1
@@ -131,10 +131,10 @@ jobs:
           fi
 
       # Prefer asv-perch for markdown tables posted as a PR comment when configured.
-      # asv-tachyon itself stays out of the comment path — it is the static UI only.
+      # asv-tachyon itself stays out of the comment path; it is the static UI only.
 
   # ---------------------------------------------------------------------------
-  # 3) Local spyglass recipe (documentation job — not required in CI)
+  # 3) Local spyglass recipe (documentation job; not required in CI)
   # ---------------------------------------------------------------------------
   # Locally, after `asv run` + `asv publish` + `asv-tachyon install .asv/html`:
   #
