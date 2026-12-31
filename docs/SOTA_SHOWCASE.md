@@ -1,4 +1,4 @@
-# SOTA visuals showcase checklist (asv-numpy)
+# SOTA visual verification checklist (asv-numpy)
 
 Use after landing visual features. Target: https://haozeke.github.io/asv-numpy/
 

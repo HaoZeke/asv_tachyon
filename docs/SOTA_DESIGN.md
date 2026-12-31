@@ -2,11 +2,11 @@
 
 ## Principles
 
-1. **Static host first** — GH Pages, no API. Sidecars are optional JSON next to `index.json`.
-2. **ASV data contract** — do not require core asv changes for basic time series; extend graph *cells* optionally.
-3. **Criterion depth without Criterion lock-in** — distribution + report subview when samples exist.
-4. **SaaS density, open hosting** — heatmaps, chips, virtualization without cloud accounts.
-5. **Sparse motion** — CSS transitions only; no confetti.
+1. Host statically on GitHub Pages with no API. Sidecars are optional JSON next to `index.json`.
+2. Keep the stock ASV data contract for basic time series; extend graph *cells* only as an option.
+3. Show Criterion-style distribution and report subviews when samples exist, without Criterion lock-in.
+4. Provide heatmaps, chips, and virtualization on open static hosting without cloud accounts.
+5. Keep motion sparse: CSS transitions only, no confetti.
 
 ## Extended graph cell
 

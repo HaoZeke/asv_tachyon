@@ -19,9 +19,9 @@ CLI
 
 ``sidecars`` reads ``index.json`` in ``html_dir``, resolves commit subjects
 via ``git log`` (``--repo``, default ``.``) into ``commits.json``, and lifts
-per-revision sample vectors from ASV result JSONs (``--results-dir``, default
-``<html_dir>/../results`` or ``.asv/results``) into ``samples/``. Pass
+per-revision sample vectors from ASV result JSON files (``--results-dir``,
+default ``<html_dir>/../results`` or ``.asv/results``) into ``samples/``. Pass
 ``--no-commits`` or ``--no-samples`` to emit only one sidecar.
 
-There is no ``sample`` / ``replay`` CLI here. Sampling metrics and flamegraph
-artifacts come from ``asv_bench_tachyon`` / ``asv_bench_memray``.
+This package includes no ``sample`` or ``replay`` CLI. Sampling metrics and
+flamegraph artifacts come from ``asv_bench_tachyon`` and ``asv_bench_memray``.

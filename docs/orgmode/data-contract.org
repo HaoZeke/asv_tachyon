@@ -37,19 +37,19 @@ Top-level keys the UI reads:
 | =revision_to_hash= | Map ="revision"=  ->  full commit hash                       |
 | =revision_to_date= | Map ="revision"=  ->  epoch *milliseconds*                   |
 | =params=           | Matrix axes: ={ axis: [value, ...] }=                     |
-| =graph_param_list= | Concrete env states (cartesian subset actually published) |
+| =graph_param_list= | Published env states (cartesian subset actually emitted) |
 | =machines=         | Machine facts keyed by machine name                       |
 | =tags=             | Optional ={ tag: revision }=                              |
 | =benchmarks=       | Map of benchmark name  ->  metadata (see below)              |
 
 Benchmark metadata (=benchmarks[name]=):
 
-- =name= --- full name (same as key)
-- =type= --- =time= / =memory= / =peakmemory= / =track= / ...
-- =unit= --- =seconds=, =bytes=, or a free-form unit
-- =params= --- list of parameter axes; each axis is a list of string values
-- =param_names= --- parallel list of axis names
-- =code= --- optional source snippet shown in Explore
+- =name=: full name (same as key)
+- =type=: =time= / =memory= / =peakmemory= / =track= / ...
+- =unit=: =seconds=, =bytes=, or a free-form unit
+- =params=: list of parameter axes; each axis is a list of string values
+- =param_names=: parallel list of axis names
+- =code=: optional source snippet shown in Explore
 
 Example (truncated):
 
@@ -117,11 +117,11 @@ graphs/branch-main/machine-cheetah/python-3.12/time_sort.json
 
 A graph file is a *JSON array* of =[revision, value]= points:
 
-- =revision= --- integer key present in =revision_to_hash=
-- =value= --- one of:
-  - =null= --- missing / failed
-  - number --- scalar result (no benchmark params, or a single series)
-  - array of numbers/null --- one entry *per flat param combination*
+- =revision=: integer key present in =revision_to_hash=
+- =value=: one of:
+  - =null=: missing / failed
+  - number: scalar result (no benchmark params, or a single series)
+  - array of numbers/null: one entry *per flat param combination*
 
 With one parameter =n= and three values (10, 100 and 1000), a series
 has three positions. Position 0 corresponds to 10, position 1 to 100
@@ -190,8 +190,8 @@ asv-tachyon Explore shows an *Open profile* link when a key matches the selected
 
 Producers are the *metric plugins*, not this UI package:
 
-- =asv_bench_tachyon= --- =sample_*= metrics + Tachyon flamegraph HTML
-- =asv_bench_memray= --- =ray_*= peak memory + memray HTML
+- =asv_bench_tachyon=: =sample_*= metrics and Tachyon flamegraph HTML
+- =asv_bench_memray=: =ray_*= peak memory and memray HTML
 
 Typical flow:
 
@@ -247,6 +247,6 @@ Run =asv-tachyon sidecars --html-dir .asv/html= after =asv publish= to emit both
 3. Use revision integers consistently across =revision_to_*= and graph points.
 4. Prefer string param values (ASV stores them as strings in =benchmarks[name].params=).
 5. Optionally emit =regressions.json= in the 7-tuple form above.
-6. Point =asv-tachyon serve= at the directory --- no further conversion.
+6. Point =asv-tachyon serve= at the directory with no further conversion.
 
-The repository ships =fixtures/sample_site/= as a minimal valid tree.
+The repository includes =fixtures/sample_site/= as a minimal valid tree.
