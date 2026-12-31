@@ -1,4 +1,4 @@
-# Design notes: static-first SOTA
+# Static-first design notes
 
 ## Principles
 

@@ -2,13 +2,13 @@
   <img src="branding/logo/asv_tachyon_logo.png" alt="asv-tachyon" width="120" />
 </p>
 
-# asv-tachyon
+# Static web viewer for asv-tachyon
 
 **Modern web UI for [airspeed velocity](https://asv.readthedocs.io/) results.**
 
 [![PyPI](https://img.shields.io/pypi/v/asv-tachyon.svg)](https://pypi.org/project/asv-tachyon/)
 [![Python](https://img.shields.io/pypi/pyversions/asv-tachyon.svg)](https://pypi.org/project/asv-tachyon/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: Massachusetts Institute of Technology (MIT)](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://haozeke.github.io/asv_tachyon/)
 
 ASV's built-in site still runs on jQuery, Flot, and Bootstrap 3. **asv-tachyon** is a
