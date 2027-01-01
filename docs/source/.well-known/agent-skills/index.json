@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "asv-tachyon",
+      "type": "skill-md",
+      "description": "Modern Airspeed Velocity (ASV) benchmark dashboard, comparison views, and environment traceability documentation.",
+      "url": "https://haozeke.github.io/asv_tachyon/.well-known/agent-skills/asv-tachyon/SKILL.md",
+      "digest": "sha256:50d90a12cf01fd9b7bb0c4f7d2ee85db0afe7e678351f8b45d6b5db6a52e65df"
+    }
+  ]
+}

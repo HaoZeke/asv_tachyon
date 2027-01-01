@@ -20,7 +20,7 @@ extensions = [
 ]
 
 templates_path = ["_templates"]
-exclude_patterns = []
+exclude_patterns = [".well-known"]
 html_theme = "shibuya"
 html_static_path = ["_static"]
 html_baseurl = "https://haozeke.github.io/asv_tachyon/"
@@ -57,5 +57,20 @@ def _page_metadata(app, pagename, templatename, context, doctree):
     context["meta"] = meta
 
 
+def _publish_well_known(app, exception):
+    """Copy .well-known discovery assets and .nojekyll into the HTML output."""
+    if exception is not None or app.builder.name not in ("html", "dirhtml"):
+        return
+    import shutil
+    from pathlib import Path as _Path
+
+    src_dir = _Path(app.confdir) / ".well-known"
+    out_dir = _Path(app.outdir)
+    if src_dir.is_dir():
+        shutil.copytree(src_dir, out_dir / ".well-known", dirs_exist_ok=True)
+    (out_dir / ".nojekyll").touch()
+
+
 def setup(app):
     app.connect("html-page-context", _page_metadata, priority=450)
+    app.connect("build-finished", _publish_well_known)
